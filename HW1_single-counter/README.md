@@ -31,3 +31,8 @@
 <img width="1400" height="272" alt="3" src="https://github.com/user-attachments/assets/c6cf887e-ec28-4aed-83ac-55b124d46137" />
 <img width="1400" height="406" alt="4" src="https://github.com/user-attachments/assets/21ae6b29-f03e-4e4b-a973-5f302d545fcd" />
 <img width="1400" height="493" alt="5" src="https://github.com/user-attachments/assets/7514fcf7-0312-4499-aa73-01787faf3e02" /></br>
+
+### Simulation Waveform
+<img width="1548" height="296" alt="simulation_waveform_single_counetr" src="https://github.com/user-attachments/assets/241e7964-d687-48df-9b52-a04f354bf01d" />
+
+
