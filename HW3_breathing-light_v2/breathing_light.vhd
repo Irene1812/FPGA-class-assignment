@@ -1,24 +1,29 @@
 ------------------------------------------------------------
--- Breathing light + Fast and Slow Breathing (快慢呼吸)    --
--- Reset       : SW7                                      --
--- Mode select : SW6 ('0': slow breath, '1': fast breath) --
+-- Breathing light with slow/fast modes                   --
+-- Reset       : SW7, active low ('0' = reset, '1' = run) --
+-- Mode select : SW6 ('0' = slow, '1' = fast)             --
+-- PWM period  : UB1 + UB2 = 255 clock cycles             --
+-- Duty cycle  : UB1 / 255                                --
 ------------------------------------------------------------
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
-use IEEE.STD_LOGIC_UNSIGNED.ALL;
+use IEEE.NUMERIC_STD.ALL;
 
 entity breathing_light is
     Generic (
-        -- Slow-speed frequency division(for FPGA 100MHz = 10 ms;for simulation 1000)
-		STEP_DIVIDER : positive := 1000000; 
-        -- Fast Mode Multiplier(frequency division value divided by FAST_FACTOR)
-		FAST_FACTOR  : positive := 5        
+        -- Number of 100 MHz clock cycles per brightness step in slow mode.
+        -- 1,000,000 cycles = 10 ms per step.
+        STEP_DIVIDER : positive := 1000000;
+
+        -- Fast mode divides STEP_DIVIDER by this factor.
+        -- 1,000,000 / 5 = 200,000 cycles = 2 ms per step.
+        FAST_FACTOR  : positive := 5
     );
     Port (
         clk      : in  STD_LOGIC;
-        rst      : in  STD_LOGIC;
-        mode_sel : in  STD_LOGIC; -- '0': slow breath, '1': fast breath
+        rst      : in  STD_LOGIC;  -- Active low
+        mode_sel : in  STD_LOGIC;  -- '0': slow breath, '1': fast breath
         pwm      : out STD_LOGIC
     );
 end breathing_light;
@@ -37,11 +42,11 @@ architecture Behavioral of breathing_light is
         );
     end component;
 
-    constant MIN : STD_LOGIC_VECTOR(7 downto 0) := (others => '0');
-    constant MAX : STD_LOGIC_VECTOR(7 downto 0) := (others => '1');
+    constant MIN : unsigned(7 downto 0) := (others => '0');
+    constant MAX : unsigned(7 downto 0) := (others => '1');
 
-    signal UB1 : STD_LOGIC_VECTOR(7 downto 0) := MAX;
-    signal UB2 : STD_LOGIC_VECTOR(7 downto 0) := MIN;
+    signal UB1 : unsigned(7 downto 0) := MAX;
+    signal UB2 : unsigned(7 downto 0) := MIN;
 
     signal cnt1 : STD_LOGIC_VECTOR(7 downto 0);
     signal cnt2 : STD_LOGIC_VECTOR(7 downto 0);
@@ -49,41 +54,56 @@ architecture Behavioral of breathing_light is
     type STATE_TYPE is (DK, BR);
     signal state : STATE_TYPE := DK;
 
-    signal pwm_t : STD_LOGIC;
+    signal pwm_t : STD_LOGIC := '0';
 
-    -- Synchronize the external `mode_sel` input to the 100 MHz clock domain
+    -- Synchronize the external mode_sel input to the 100 MHz clock domain.
     signal mode_ff1  : STD_LOGIC := '0';
     signal mode_sync : STD_LOGIC := '0';
 
-    -- Clock divider
+    -- Brightness-step enable generator. step_tick is an enable pulse,
+    -- not a divided clock.
     signal active_div  : integer range 1 to STEP_DIVIDER := STEP_DIVIDER;
     signal divider_cnt : integer range 0 to STEP_DIVIDER - 1 := 0;
     signal step_tick   : STD_LOGIC := '0';
 
 begin
 
-    pwm <= pwm_t;
+    -- Reject generic combinations that would make active_div zero or
+    -- silently truncate the intended fast-mode divider.
+    assert STEP_DIVIDER >= FAST_FACTOR
+        report "STEP_DIVIDER must be greater than or equal to FAST_FACTOR"
+        severity failure;
+
+    assert (STEP_DIVIDER mod FAST_FACTOR) = 0
+        report "STEP_DIVIDER must be divisible by FAST_FACTOR"
+        severity failure;
+
+    -- Keep the LED off while reset is asserted. Without this gate,
+    -- UB1 = MAX during reset would force pwm_t high.
+    pwm <= '0' when rst = '0' else pwm_t;
 
     --------------------------------------------------
-    -- HW1: PWM generator
+    -- PWM generator
     --------------------------------------------------
     U1 : dual_counter
         port map (
             clk    => clk,
             rst    => rst,
-            up1    => UB1,
-            up2    => UB2,
+            up1    => STD_LOGIC_VECTOR(UB1),
+            up2    => STD_LOGIC_VECTOR(UB2),
             count1 => cnt1,
             count2 => cnt2,
             pwm    => pwm_t
         );
 
     --------------------------------------------------
-    -- Synchronize mode_sel to clk domain
+    -- Synchronize mode_sel to the clk domain.
+    -- Reset is active low, consistent with every
+    -- other process in this design.
     --------------------------------------------------
     sync_mode : process(clk, rst)
     begin
-        if rst = '1' then
+        if rst = '0' then
             mode_ff1  <= '0';
             mode_sync <= '0';
         elsif rising_edge(clk) then
@@ -93,12 +113,14 @@ begin
     end process sync_mode;
 
     --------------------------------------------------
-    -- Select divider by mode_sel ('0': slow, '1': fast)
+    -- Select the brightness-step divider by mode.
     --------------------------------------------------
-    active_div <= STEP_DIVIDER / FAST_FACTOR when mode_sync = '1' else STEP_DIVIDER;
+    active_div <= STEP_DIVIDER / FAST_FACTOR when mode_sync = '1'
+                  else STEP_DIVIDER;
 
     --------------------------------------------------
-    -- Clock divider
+    -- Generate one step_tick pulse every active_div
+    -- clock cycles.
     --------------------------------------------------
     clock_divider : process(clk, rst)
     begin
@@ -117,7 +139,7 @@ begin
     end process clock_divider;
 
     --------------------------------------------------
-    -- FSM: DK -> BR -> DK
+    -- Brightness direction FSM: DK -> BR -> DK
     --------------------------------------------------
     FSM_top : process(clk, rst)
     begin
@@ -136,10 +158,10 @@ begin
                     end if;
             end case;
         end if;
-    end process;
+    end process FSM_top;
 
     --------------------------------------------------
-    -- Upper_bound1: Brightness control
+    -- UB1 controls the PWM high time.
     --------------------------------------------------
     Upper_bound1 : process(clk, rst)
     begin
@@ -160,10 +182,11 @@ begin
                 end case;
             end if;
         end if;
-    end process;
+    end process Upper_bound1;
 
     --------------------------------------------------
-    -- Upper_bound2: Reverse brightness control
+    -- UB2 controls the PWM low time and moves in the
+    -- opposite direction, preserving UB1 + UB2 = 255.
     --------------------------------------------------
     Upper_bound2 : process(clk, rst)
     begin
@@ -184,6 +207,6 @@ begin
                 end case;
             end if;
         end if;
-    end process;
+    end process Upper_bound2;
 
 end Behavioral;
