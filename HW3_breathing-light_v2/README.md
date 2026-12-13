@@ -1,14 +1,17 @@
 # FPGA Breathing Light Overview
 
-- A breathing light implemented using VHDL on FPGA.
-  The design consists of a clock divider, an FSM, two upper-bound control processes, and a PWM generator.
+- The design consists of a clock divider, an FSM, two upper-bound control processes, and a PWM generator.
   The LED brightness gradually increases and decreases to create a smooth breathing effect.
   The breathing speed can be adjusted using the mode_sel input, supporting slow and fast modes.
-- 使用 VHDL 在 FPGA 上實現的呼吸燈。設計包含時脈除頻器、有限狀態機（FSM）、兩個亮度邊界控制程序及 PWM 產生器。
+- 設計包含時脈除頻器、有限狀態機（FSM）、兩個亮度邊界控制程序及 PWM 產生器。
   透過 PWM 控制 LED 亮度，使 LED 逐漸變亮與變暗，形成平滑的呼吸效果。可透過 mode_sel 輸入切換慢速與快速模式，調整呼吸速度。
-- **Watch the demo video on YouTube: https://youtu.be/fdh5KdrUSqo**
+  
+</br>**Board Operation**
+- rst (SW7) is an active-low reset: 0 = reset (LED off); 1 = operational.
+- mode_sel (SW6): 0 = slow breathing; 1 = fast breathing.
+- Watch the demo video on YouTube: https://youtu.be/fdh5KdrUSqo
 
-  </br><img width="1400" height="333" alt="1" src="https://github.com/user-attachments/assets/10b7f4a1-59fc-4401-9311-8abbf976bcbf" /></br>
+<img width="1400" height="331" alt="1" src="https://github.com/user-attachments/assets/3357055c-ef1f-4866-839e-23cb1259fcc0" /></br>
 
 The design of breathing_light is divided into two main modules:
 
@@ -86,8 +89,8 @@ The design of breathing_light is divided into two main modules:
    - Generates the PWM output signal according to the brightness control boundary and the current FSM state.
    - 根據亮度控制上限值及目前的 FSM 狀態，產生 PWM 輸出訊號，以控制 LED 的亮暗程度。
 
-</br><img width="1400" height="548" alt="2" src="https://github.com/user-attachments/assets/e895352a-ae0d-402a-95e8-a1080cfb902b" />
-<img width="1400" height="493" alt="3" src="https://github.com/user-attachments/assets/9d01cab2-c01a-419a-a7b0-ebfdfa217fbd" />
-<img width="1400" height="400" alt="4" src="https://github.com/user-attachments/assets/217bd214-bdb0-496f-a90a-93c2e18cb365" />
-<img width="1400" height="569" alt="5" src="https://github.com/user-attachments/assets/2a320c16-8985-4067-bd65-8c4a98502bd8" />
-<img width="1400" height="565" alt="6" src="https://github.com/user-attachments/assets/ffe8f044-b65c-4e50-a23c-650d0c1a0051" /></br>
+</br><img width="1400" height="545" alt="2" src="https://github.com/user-attachments/assets/19434703-5a15-4060-a498-11cd12b3b7b3" />
+<img width="1400" height="460" alt="3" src="https://github.com/user-attachments/assets/30c7ac67-7176-40aa-b62c-5734fff1dcf1" />
+<img width="1400" height="421" alt="4" src="https://github.com/user-attachments/assets/64d0d378-34d8-487f-92f4-063699a858fc" />
+<img width="1400" height="577" alt="5" src="https://github.com/user-attachments/assets/a775209b-1d40-4364-b6ab-93383f374e26" />
+<img width="1400" height="567" alt="6" src="https://github.com/user-attachments/assets/03c32c32-6d90-46b1-a69d-d473e39d90c1" /></br>
