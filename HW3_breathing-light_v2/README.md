@@ -92,5 +92,5 @@ The design of breathing_light is divided into two main modules:
 </br><img width="1400" height="545" alt="2" src="https://github.com/user-attachments/assets/19434703-5a15-4060-a498-11cd12b3b7b3" />
 <img width="1400" height="460" alt="3" src="https://github.com/user-attachments/assets/30c7ac67-7176-40aa-b62c-5734fff1dcf1" />
 <img width="1400" height="421" alt="4" src="https://github.com/user-attachments/assets/64d0d378-34d8-487f-92f4-063699a858fc" />
-<img width="1400" height="577" alt="5" src="https://github.com/user-attachments/assets/a775209b-1d40-4364-b6ab-93383f374e26" />
-<img width="1400" height="567" alt="6" src="https://github.com/user-attachments/assets/03c32c32-6d90-46b1-a69d-d473e39d90c1" /></br>
+<img width="1400" height="558" alt="5" src="https://github.com/user-attachments/assets/76e6e355-0ec0-4e86-b503-5fbd3ddfc2f8" />
+<img width="1400" height="564" alt="6" src="https://github.com/user-attachments/assets/7bf429b5-0634-4049-8599-76d224ca4d71" /></br>
