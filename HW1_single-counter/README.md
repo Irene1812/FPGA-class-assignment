@@ -29,7 +29,7 @@
    - 根據目前的狀態執行不同的計數操作：在 State A 中進行遞增計數（0 到 9），在 State B 中進行遞減計數（128 到 16）。
 
 </br><img width="1400" height="339" alt="2" src="https://github.com/user-attachments/assets/9e037420-d93d-43d2-a582-535687e1f97b" />
-<img width="1400" height="394" alt="3" src="https://github.com/user-attachments/assets/263d868e-68fd-4d0f-9fc7-afaaa189c466" />
+<img width="1400" height="448" alt="3" src="https://github.com/user-attachments/assets/4678ca06-5955-4928-885d-1555a3a065e2" />
 <img width="1400" height="398" alt="4" src="https://github.com/user-attachments/assets/723663d1-5533-464b-94e5-61fba0030f59" />
 <img width="1400" height="596" alt="5" src="https://github.com/user-attachments/assets/369a3558-9b9a-4b28-919a-be7b38b748bf" /></br>
 
