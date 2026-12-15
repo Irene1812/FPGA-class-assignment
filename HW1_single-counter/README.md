@@ -31,7 +31,7 @@
 </br><img width="1400" height="339" alt="2" src="https://github.com/user-attachments/assets/9e037420-d93d-43d2-a582-535687e1f97b" />
 <img width="1400" height="394" alt="3" src="https://github.com/user-attachments/assets/263d868e-68fd-4d0f-9fc7-afaaa189c466" />
 <img width="1400" height="398" alt="4" src="https://github.com/user-attachments/assets/723663d1-5533-464b-94e5-61fba0030f59" />
-<img width="1400" height="586" alt="5" src="https://github.com/user-attachments/assets/831a5fb5-923b-4534-9927-8012d27275f1" /></br>
+<img width="1400" height="596" alt="5" src="https://github.com/user-attachments/assets/369a3558-9b9a-4b28-919a-be7b38b748bf" /></br>
 
 ### Simulation Waveform
 <img width="1548" height="296" alt="simulation_waveform_single_counetr" src="https://github.com/user-attachments/assets/241e7964-d687-48df-9b52-a04f354bf01d" />
