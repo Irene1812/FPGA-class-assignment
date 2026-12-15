@@ -1,28 +1,24 @@
 # FPGA Breathing Light Overview
 
-- The design consists of a clock divider, an FSM, two upper-bound control processes, and a PWM generator.
-  The LED brightness gradually increases and decreases to create a smooth breathing effect.
-  The breathing speed can be adjusted using the mode_sel input, supporting slow and fast modes.
-- 設計包含時脈除頻器、有限狀態機（FSM）、兩個亮度邊界控制程序及 PWM 產生器。
-  透過 PWM 控制 LED 亮度，使 LED 逐漸變亮與變暗，形成平滑的呼吸效果。可透過 mode_sel 輸入切換慢速與快速模式，調整呼吸速度。
-  
-</br>**Board Operation**
+<img width="1400" height="401" alt="1" src="https://github.com/user-attachments/assets/450b968c-2d6a-4c26-a440-054c68dca71c" /></br>
+
+The design of `breathing_light` is divided into two main modules:
+
+1. Breathing Light（Top Module）:
+   - Control the speed, brightness variations, and state transitions of the breathing light.
+   - 控制呼吸燈的速度、亮度變化及狀態切換。
+
+2. Dual Counter（PWM Generator）:
+   - Use two counters and an FSM to generate a PWM signal to control the brightness of an LED.
+   - 利用兩個 Counter 和 FSM 產生 PWM 訊號，控制 LED 亮度。
+
+3. Watch the demo video on YouTube: https://youtu.be/fdh5KdrUSqo <br/>
+
+### Board Operation
 - rst (SW7) is an active-low reset: 0 = reset (LED off); 1 = operational.
 - mode_sel (SW6): 0 = slow breathing; 1 = fast breathing.
-- Watch the demo video on YouTube: https://youtu.be/fdh5KdrUSqo
 
-<img width="1400" height="331" alt="1" src="https://github.com/user-attachments/assets/3357055c-ef1f-4866-839e-23cb1259fcc0" /></br>
-
-The design of breathing_light is divided into two main modules:
-
-1. Breathing Light（Top Module）: Control the speed, brightness variations, and state transitions of the breathing light.
-控制呼吸燈的速度、亮度變化及狀態切換。
-
-2. Dual Counter（PWM Generator）: Use two counters and an FSM to generate a PWM signal to control the brightness of an LED.
-利用兩個 Counter 和 FSM 產生 PWM 訊號，控制 LED 亮度。
-
-
-## Top Module - Breathing Light
+### Top Module - Breathing Light
 
 1. Synchronize Mode Process（模式同步程序）
    - Input: clk, rst, mode_sel
@@ -60,10 +56,10 @@ The design of breathing_light is divided into two main modules:
    - Input: clk, rst, step_tick, state
    - Output: UB2
    - Adjusts the lower brightness boundary in the opposite direction of UB1 to control the PWM duty cycle.
-   - 以與 UB1 相反的方向調整亮度下限值，配合 UB1 控制 PWM 的工作週期（Duty Cycle）。
+   - 以與 UB1 相反的方向調整亮度下限值，配合 UB1 控制 PWM 的工作週期（Duty Cycle）。<br/>
 
 
-## Submodule - Dual Counter
+### Submodule - Dual Counter
 
 1. FSM Process（有限狀態機程序）
    - Input: clk, rst, up1, up2, count1_t, count2_t
@@ -87,10 +83,10 @@ The design of breathing_light is divided into two main modules:
    - Input: up1, state
    - Output: pwm_t
    - Generates the PWM output signal according to the brightness control boundary and the current FSM state.
-   - 根據亮度控制上限值及目前的 FSM 狀態，產生 PWM 輸出訊號，以控制 LED 的亮暗程度。
+   - 根據亮度控制上限值及目前的 FSM 狀態，產生 PWM 輸出訊號，以控制 LED 的亮暗程度。<br/>
 
-</br><img width="1400" height="545" alt="2" src="https://github.com/user-attachments/assets/19434703-5a15-4060-a498-11cd12b3b7b3" />
-<img width="1400" height="460" alt="3" src="https://github.com/user-attachments/assets/30c7ac67-7176-40aa-b62c-5734fff1dcf1" />
-<img width="1400" height="421" alt="4" src="https://github.com/user-attachments/assets/64d0d378-34d8-487f-92f4-063699a858fc" />
-<img width="1400" height="558" alt="5" src="https://github.com/user-attachments/assets/76e6e355-0ec0-4e86-b503-5fbd3ddfc2f8" />
-<img width="1400" height="564" alt="6" src="https://github.com/user-attachments/assets/7bf429b5-0634-4049-8599-76d224ca4d71" /></br>
+<img width="1400" height="899" alt="2" src="https://github.com/user-attachments/assets/7b930005-deff-407f-98ce-e260896fc0c0" />
+<img width="1400" height="599" alt="3" src="https://github.com/user-attachments/assets/1cb2bd72-caf2-41d4-9dd6-89ff7f8f7c46" />
+<img width="1401" height="405" alt="4" src="https://github.com/user-attachments/assets/6ae60215-1384-47a0-bba1-f1f537b53aff" />
+<img width="1399" height="600" alt="5" src="https://github.com/user-attachments/assets/d0c30d2c-9bd4-401e-9627-5982e38efd7b" />
+<img width="1400" height="572" alt="6" src="https://github.com/user-attachments/assets/9e1dcb27-5f6a-4c04-a623-c0beb31bdf71" /></br>
