@@ -38,6 +38,7 @@
    - Returns TRUE if the pixel is inside the star.
    - 利用 Ray Casting Algorithm（射線演算法），判斷目前掃描的像素座標是否位於星星的多邊形範圍內。
 
-</br><img width="1200" height="491" alt="2" src="https://github.com/user-attachments/assets/926766ab-ea45-4e5f-9efa-f15b62489e2f" />
-<img width="1200" height="335" alt="3" src="https://github.com/user-attachments/assets/4f56981a-ead9-4721-b0af-0cb3704a1ed1" />
-<img width="1200" height="923" alt="4" src="https://github.com/user-attachments/assets/4d109292-2cb4-422f-953a-3a60d2b9862a" /></br>
+</br><img width="1200" height="500" alt="2" src="https://github.com/user-attachments/assets/4a4e02e4-027b-4f48-928d-35f4e58f4ccb" />
+<img width="1200" height="388" alt="3" src="https://github.com/user-attachments/assets/8cce555a-97d5-485f-8712-2c8ed5045242" />
+<img width="1200" height="941" alt="4" src="https://github.com/user-attachments/assets/bf70c106-bf45-4214-816e-fd3ed39ecdb4" /></br>
+
