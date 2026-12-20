@@ -8,7 +8,7 @@
   透過 speed_sel 輸入切換計數速度，可選擇 1 Hz 或 4 Hz。
 - Watch the demo video on YouTube: https://youtu.be/wYiR5AxU_Kg
 
-</br><img width="1420" height="302" alt="1" src="https://github.com/user-attachments/assets/5d6a8561-5a0b-4b1a-a442-e157068d37fb" /></br>
+</br><img width="1420" height="314" alt="2-1" src="https://github.com/user-attachments/assets/e8cfe6df-7a88-4595-bccb-b47a89435499" /></br>
 
 **1. Clock Divider（時脈除頻器）**
    - Input: clk, rst, speed_sel
@@ -34,9 +34,9 @@
    - Performs count-down operation from 9 to 0 when the current state is S1.
    - 當目前狀態為 S1 時，執行遞減計數（9 到 0）
 
-</br><img width="1420" height="429" alt="2" src="https://github.com/user-attachments/assets/9c18521d-c51f-4a49-b956-8a0c1dce6678" />
-<img width="1420" height="442" alt="3" src="https://github.com/user-attachments/assets/c819c5f4-b579-4231-952f-69f3c805f3c8" />
+</br><img width="1420" height="435" alt="2-3" src="https://github.com/user-attachments/assets/76f22157-c263-49e1-b483-ca6a6ab3eaee" />
 <img width="1420" height="349" alt="4" src="https://github.com/user-attachments/assets/acf05dde-e145-4aa9-b0a6-e3a157a7bcfe" />
+<img width="1420" height="448" alt="2-2" src="https://github.com/user-attachments/assets/e3b7facb-2dee-4d89-867f-1d19364108d8" />
 <img width="1420" height="566" alt="5" src="https://github.com/user-attachments/assets/052640eb-89c6-454b-8b10-abf3a005f888" /></br>
 
 ### Simulation Waveform
