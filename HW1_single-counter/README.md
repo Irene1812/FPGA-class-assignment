@@ -8,7 +8,7 @@
   透過每 0.25 秒產生一次的致能脈衝控制計數速度，並將計數結果顯示於 8 個 LED 上。
 - Watch the demo video on YouTube: https://youtu.be/cckHYGzxbsU
 
-</br><img width="1400" height="292" alt="1" src="https://github.com/user-attachments/assets/2d340a20-37e9-4dff-a439-37cbbed70e19" /></br>
+</br><img width="1400" height="310" alt="1-1" src="https://github.com/user-attachments/assets/6ac0d12f-bc9b-4594-a3f9-e5aaf7de07fd" /></br>
 
 **1. Clock Divider（時脈除頻器）**
    - Input: clk, rst
@@ -28,10 +28,10 @@
    - Performs count-up operation (0 to 9) in State A and count-down operation (128 to 16) in State B.
    - 根據目前的狀態執行不同的計數操作：在 State A 中進行遞增計數（0 到 9），在 State B 中進行遞減計數（128 到 16）。
 
-</br><img width="1400" height="339" alt="2" src="https://github.com/user-attachments/assets/9e037420-d93d-43d2-a582-535687e1f97b" />
-<img width="1400" height="448" alt="3" src="https://github.com/user-attachments/assets/4678ca06-5955-4928-885d-1555a3a065e2" />
+</br><img width="1400" height="469" alt="1-3" src="https://github.com/user-attachments/assets/b3cadc05-8be8-498c-85c4-1e3d5f378185" />
 <img width="1400" height="398" alt="4" src="https://github.com/user-attachments/assets/723663d1-5533-464b-94e5-61fba0030f59" />
-<img width="1400" height="596" alt="5" src="https://github.com/user-attachments/assets/369a3558-9b9a-4b28-919a-be7b38b748bf" /></br>
+<img width="1400" height="360" alt="1-2" src="https://github.com/user-attachments/assets/450036e9-676f-4fec-8786-e8949a848765" />
+<img width="1400" height="582" alt="1-5" src="https://github.com/user-attachments/assets/2768c551-2fb6-4214-aaef-dede8f6b8323" /></br>
 
 ### Simulation Waveform
 <img width="1548" height="296" alt="simulation_waveform_single_counetr" src="https://github.com/user-attachments/assets/241e7964-d687-48df-9b52-a04f354bf01d" />
