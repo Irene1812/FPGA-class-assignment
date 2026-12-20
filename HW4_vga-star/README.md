@@ -2,7 +2,7 @@
 
 - Watch the demo video on YouTube: https://youtu.be/eRfnjY0Eh38
 
-<img width="1200" height="311" alt="1" src="https://github.com/user-attachments/assets/501fce3b-56df-442a-b9e8-1625e0fa66d3" /></br>
+<img width="1200" height="312" alt="4-1" src="https://github.com/user-attachments/assets/b12e33ce-0798-486e-94e6-0e1e35bc28aa" /></br>
 
 **1. Process - Pixel Clock Divider（時脈產生）**
    - Generates the pixel clock enable signal from the 100 MHz system clock.
