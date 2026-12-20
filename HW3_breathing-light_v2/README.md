@@ -1,6 +1,6 @@
 # FPGA Breathing Light Overview
 
-<img width="1400" height="401" alt="1" src="https://github.com/user-attachments/assets/450b968c-2d6a-4c26-a440-054c68dca71c" /></br>
+<img width="1400" height="389" alt="3-1" src="https://github.com/user-attachments/assets/b79806b8-7411-47de-92ee-7e7fabe81a2a" /></br>
 
 The design of `breathing_light` is divided into two main modules:
 
@@ -83,10 +83,10 @@ The design of `breathing_light` is divided into two main modules:
    - Input: up1, state
    - Output: pwm_t
    - Generates the PWM output signal according to the brightness control boundary and the current FSM state.
-   - 根據亮度控制上限值及目前的 FSM 狀態，產生 PWM 輸出訊號，以控制 LED 的亮暗程度。<br/>
+   - 根據亮度控制上限值及目前的 FSM 狀態，產生 PWM 輸出訊號，以控制 LED 的亮暗程度。
 
-<img width="1400" height="899" alt="2" src="https://github.com/user-attachments/assets/7b930005-deff-407f-98ce-e260896fc0c0" />
-<img width="1400" height="599" alt="3" src="https://github.com/user-attachments/assets/1cb2bd72-caf2-41d4-9dd6-89ff7f8f7c46" />
+<br/><img width="1400" height="593" alt="3-3" src="https://github.com/user-attachments/assets/75d89014-332e-4529-b4d9-2a089c39f7a2" />
 <img width="1401" height="405" alt="4" src="https://github.com/user-attachments/assets/6ae60215-1384-47a0-bba1-f1f537b53aff" />
+<img width="1400" height="895" alt="3-2" src="https://github.com/user-attachments/assets/702f2a66-f3d3-4f88-94bc-d731d100c925" />
 <img width="1399" height="600" alt="5" src="https://github.com/user-attachments/assets/d0c30d2c-9bd4-401e-9627-5982e38efd7b" />
 <img width="1400" height="572" alt="6" src="https://github.com/user-attachments/assets/9e1dcb27-5f6a-4c04-a623-c0beb31bdf71" /></br>
