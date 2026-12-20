@@ -9,7 +9,7 @@
 - 球每 0.5 秒移動一格、提早按犯規、漏接對方得分、得分者下一球發球、計分顯示 1 秒、先到 9 分結束。
 - Watch the demo video on YouTube:
 
-<img width="1340" height="405" alt="1" src="https://github.com/user-attachments/assets/d9ee01e0-d80c-4984-8efc-24b2e4d81921" /></br>
+<img width="1340" height="389" alt="5-1" src="https://github.com/user-attachments/assets/1e71d4d0-4fd5-41fa-a88b-c3a3b35554b2" /></br>
 
 ### Top Module - pingpong_ball
 
