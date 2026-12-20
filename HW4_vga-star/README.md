@@ -1,6 +1,6 @@
 # FPGA Basic VGA Scanner Overview
 
-- Watch the demo video on YouTube: 
+- Watch the demo video on YouTube: https://youtu.be/eRfnjY0Eh38
 
 <img width="1200" height="311" alt="1" src="https://github.com/user-attachments/assets/501fce3b-56df-442a-b9e8-1625e0fa66d3" /></br>
 
