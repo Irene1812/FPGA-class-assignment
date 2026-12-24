@@ -9,7 +9,7 @@
 - 球每 0.5 秒移動一格、提早按犯規、漏接對方得分、得分者下一球發球、計分顯示 1 秒、先到 9 分結束。
 - Watch the demo video on YouTube:
 
-<img width="1340" height="389" alt="5-1" src="https://github.com/user-attachments/assets/1e71d4d0-4fd5-41fa-a88b-c3a3b35554b2" /></br>
+<img width="1136" height="400" alt="1" src="https://github.com/user-attachments/assets/f29fd939-ee26-4ef6-b25c-5c5d031ddc7e" /></br>
 
 ### Top Module - pingpong_ball
 
@@ -94,7 +94,7 @@
      converts integer scores into 4-bit binary values, and outputs the next server information.
    - 將內部 FSM 狀態轉換為 3-bit 的遊戲狀態輸出，將整數分數轉換為 4-bit 二進位數值，並輸出下一回合的發球方資訊。
 
-</br><img width="1340" height="880" alt="5" src="https://github.com/user-attachments/assets/a64a61c9-26c4-462a-ae7f-a7950980ebce" />
-<img width="1340" height="605" alt="2" src="https://github.com/user-attachments/assets/24648894-e837-4729-bf3f-6874aec3ae66" />
-<img width="1340" height="613" alt="3" src="https://github.com/user-attachments/assets/ee7cecab-7519-46de-acca-bf46e9ddd4c1" />
-<img width="1340" height="654" alt="4" src="https://github.com/user-attachments/assets/ab1189ca-6f54-4b15-b047-07d96e2a6588" /></br>
+</br><img width="1340" height="907" alt="5" src="https://github.com/user-attachments/assets/49203d89-b72a-4c77-a26b-cb590ee5414a" />
+<img width="1340" height="600" alt="2" src="https://github.com/user-attachments/assets/921bdfe6-6027-419c-af84-a8871c079cb2" />
+<img width="1340" height="603" alt="3" src="https://github.com/user-attachments/assets/4762fa1a-5fbf-4841-94d0-8029515fdb77" />
+<img width="1407" height="643" alt="4" src="https://github.com/user-attachments/assets/524451bf-34b2-460c-aa2d-cc9d6659a620" /></br>
