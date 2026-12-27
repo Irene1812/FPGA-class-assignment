@@ -38,9 +38,13 @@
      |Wait Serve	|LED[7:4] / LED[3:0] |Wait for the next round               |
      |Game Over	    |LED[7:4] / LED[3:0] |Display the final scores              |
 
-<img width="1136" height="400" alt="1" src="https://github.com/user-attachments/assets/f29fd939-ee26-4ef6-b25c-5c5d031ddc7e" /></br>
+</br><img width="1136" height="400" alt="1" src="https://github.com/user-attachments/assets/f29fd939-ee26-4ef6-b25c-5c5d031ddc7e" />
+<img width="1340" height="907" alt="5" src="https://github.com/user-attachments/assets/49203d89-b72a-4c77-a26b-cb590ee5414a" />
+<img width="1340" height="600" alt="2" src="https://github.com/user-attachments/assets/921bdfe6-6027-419c-af84-a8871c079cb2" />
+<img width="1340" height="603" alt="3" src="https://github.com/user-attachments/assets/4762fa1a-5fbf-4841-94d0-8029515fdb77" />
+<img width="1407" height="643" alt="4" src="https://github.com/user-attachments/assets/524451bf-34b2-460c-aa2d-cc9d6659a620" /></br>
 
-## Top Module - pingpong_ball
+## Module 1 - pingpong_ball
 
 **1. Process 1 — Clock Divider**
    - Input：clk, rst
@@ -75,7 +79,7 @@
      Displays the ball position during gameplay and shows both players' scores during score display and game over states.
    - 依照目前的遊戲狀態選擇 LED 顯示內容。遊戲進行時顯示乒乓球的位置；分數顯示及遊戲結束時，顯示左右雙方的分數。
    
-## Submodule - game_control
+## Module 2 - game_control
 
 **1. Process 1 — FSM**
    - Input：start_hit_pulse, left_hit_pulse, right_hit_pulse, move_tick, ball
@@ -119,7 +123,3 @@
      converts integer scores into 4-bit binary values, and outputs the next server information.
    - 將內部 FSM 狀態轉換為 3-bit 的遊戲狀態輸出，將整數分數轉換為 4-bit 二進位數值，並輸出下一回合的發球方資訊。
 
-</br><img width="1340" height="907" alt="5" src="https://github.com/user-attachments/assets/49203d89-b72a-4c77-a26b-cb590ee5414a" />
-<img width="1340" height="600" alt="2" src="https://github.com/user-attachments/assets/921bdfe6-6027-419c-af84-a8871c079cb2" />
-<img width="1340" height="603" alt="3" src="https://github.com/user-attachments/assets/4762fa1a-5fbf-4841-94d0-8029515fdb77" />
-<img width="1407" height="643" alt="4" src="https://github.com/user-attachments/assets/524451bf-34b2-460c-aa2d-cc9d6659a620" /></br>
