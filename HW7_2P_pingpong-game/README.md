@@ -1,6 +1,7 @@
 # FPGA 1V1 Pingpong Game Overview
 
--
+- This project is a two-player Ping Pong game implemented using two EGO-XZ7 FPGA boards. Each board represents one player and controls 8 LEDs. The two boards communicate through a shared DATA line to exchange game information.
+- The ball is represented by a moving LED, traveling across 16 LED positions from one side to the other. Players must press their hit buttons at the correct time to return the ball.
 - Watch the demo video on YouTube: https://youtu.be/BA31DsvM6p4
 
 ## Game Operation Instructions
