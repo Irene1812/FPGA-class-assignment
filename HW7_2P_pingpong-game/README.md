@@ -6,6 +6,20 @@
 
 ## Game Operation Instructions
 
+1. Reset the Game – Set the reset switch to activate (ON) the reset, then release (OFF) it to enter the waiting state.
+2. Start the Game – Press the Start button (BTNC) to begin the game.
+3. Watch the Ball – Follow the moving LED as it travels between the two FPGA boards.
+4. Hit the Ball – Press your own Hit button when the ball reaches your side. Button BTND for the left-side player and BTNU for the right-side player.
+5. Score Points – If a player misses the ball or hits too early, the opponent earns one point.
+6. Next Round – After scoring, the game displays the updated score and prepares for the next round.
+7. Win the Game – The first player to reach the score limit wins.
+
+</br>**LED Position Mapping**
+|FPGA Board |LED Positions |Logical Ball Position |
+| --------- | ------------ | -------------------- |
+|Left FPGA  |LED0 – LED7   |0 – 7                 |
+|Right FPGA |LED0 – LED7   |8 – 15                |
+
 ## Module 1 - pingpong_game
 
 **1. Process 1 – Button Synchronizer**
@@ -76,3 +90,51 @@
    - Validates the received frame using the Stop Bit.
    - Generates rx_valid to indicate successful reception.
 
+**5. Other functions**
+   - |Function / Logic           |Architecture Diagram Description                      |
+     | ------------------------- | ---------------------------------------------------- |
+     |Parameter Check	         |Verifies the communication clock parameters.          |
+     |Open-drain DATA Bus        |Controls DATA bus driving and releasing.              |
+     |Communication Event Decode |Generates combinational TX/RX control events.         |
+     |Output Signals         	   |Connects internal registers to external output ports. |
+
+## Module 3 - game_control
+
+**1. Process 1 – Clock Divider**
+   - Input: clk, rst, state
+   - Output: move_tick
+   - Divides the system clock to generate periodic ball movement pulses.
+   - Enables synchronized ball movement between two FPGA boards.
+   - Resets the movement counter when the game is not in a movement state.
+     
+**2. Process 2 – Game FSM**
+   - Inputs: start, left_hit, right_hit, move_tick
+   - Outputs: ball, left_score_reg, right_score_reg, next_serve_reg, winner_reg, state
+   - Controls the overall game sequence using a Finite State Machine (FSM).
+   - Updates the ball position according to the movement direction.
+   - Detects player hits and missed-hit timeout conditions.
+   - Updates left and right player scores.
+   - Controls serving sequence and score display timing.
+   - Determines the winner when the score limit is reached.
+
+**3. Process 3 – LED Control**
+   - Inputs: ball, state, left_score_reg, right_score_reg, winner_reg
+   - Output: led[7:0]
+   - Displays the moving ball on the corresponding 8-bit LED array.
+   - Displays the local player's score during the score display state.
+   - Turns on all LEDs of the winning player's board when the game ends.
+   - Selects the LED output according to the current FSM state and player side.
+     
+**4. Process 4 – State Display Logic**
+   - Input: state
+   - Output: game_state[2:0]
+   - Converts the internal FSM state into a 3-bit binary state code.
+   - Provides external state information for debugging and waveform observation.
+
+**5. Other functions**
+   - |Function / Logic   |Architecture Diagram Description                          |
+     | ----------------- | -------------------------------------------------------- |
+     |score_to_vector	 |Converts the integer score into a 4-bit binary value.     |
+     |Output Assignment	 |Connects internal registers to external output ports.     |
+     |FSM State Encoding |Defines the 3-bit binary encoding for each game state.    |
+     |Parameter Check	 |Checks whether SCORE_LIMIT is within the supported range. |
