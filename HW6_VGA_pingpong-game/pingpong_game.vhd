@@ -87,9 +87,7 @@ architecture Behavioral of pingpong_game is
 
 begin
 
-    --------------------------------------------------
-    -- Process 1: Clock Divider
-    --------------------------------------------------
+
     Clock_Divider : process(clk, rst)
     begin
 
@@ -118,12 +116,7 @@ begin
     end process;
 
 
-    --------------------------------------------------
-    -- Process 2: Button Synchronizer
-    -- Two flip-flops per button bring the asynchronous
-    -- button inputs into the clk domain.
-    --------------------------------------------------
-    Button_Synchronizer : process(clk, rst)
+    Button_Sync : process(clk, rst)
     begin
 
         if rst = '0' then
@@ -153,12 +146,6 @@ begin
     end process;
 
 
-    --------------------------------------------------
-    -- Process 3: Button Debounce
-    -- A synchronized input must stay different from the
-    -- stable value for DEBOUNCE_TIME cycles before it is
-    -- accepted; accepting a '1' produces a one-cycle pulse.
-    --------------------------------------------------
     Button_Debounce : process(clk, rst)
     begin
 
@@ -178,7 +165,6 @@ begin
 
         elsif rising_edge(clk) then
 
-            -- Default pulses
             left_hit_pulse  <= '0';
             right_hit_pulse <= '0';
             start_hit_pulse <= '0';
@@ -260,9 +246,6 @@ begin
     end process;
 
 
-    --------------------------------------------------
-    -- Game Control Submodule (FSM + Score Counter)
-    --------------------------------------------------
     Game_Control : entity work.game_control
         generic map (
             SCORE_DISPLAY_TIME => SCORE_DISPLAY_TIME
@@ -284,9 +267,6 @@ begin
         );
 
 
-    --------------------------------------------------
-    -- Process 4: Ball Movement
-    --------------------------------------------------
     Ball_Movement : process(clk, rst)
     begin
 
@@ -303,17 +283,12 @@ begin
                     ball <= "00000001";
 
                 -- RIGHT_MOVE: LED0 -> LED7
-                -- At LED7 the ball stays put: shifting
-                -- would make ball = "00000000" for the
-                -- cycle where the FSM enters SCORE_SHOW
-                -- (miss) or LEFT_MOVE (hit + tick).
                 when "001" =>
                     if move_tick = '1' and ball(7) = '0' then
                         ball <= ball(6 downto 0) & '0';
                     end if;
 
                 -- LEFT_MOVE: LED7 -> LED0
-                -- Same endpoint guard at LED0.
                 when "010" =>
                     if move_tick = '1' and ball(0) = '0' then
                         ball <= '0' & ball(7 downto 1);
@@ -344,9 +319,6 @@ begin
     end process;
 
 
-    --------------------------------------------------
-    -- Process 5: LED Output
-    --------------------------------------------------
     LED_Output : process(game_state, ball, left_score, right_score)
     begin
 
