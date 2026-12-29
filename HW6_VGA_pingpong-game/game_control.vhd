@@ -39,23 +39,16 @@ architecture Behavioral of game_control is
 
     signal state : state_type := WAIT_START;
 
-    --------------------------------------------------
-    -- Score Control
-    --------------------------------------------------
     signal score_left_en  : STD_LOGIC := '0';
     signal score_right_en : STD_LOGIC := '0';
 
     signal left_score_reg  : integer range 0 to 9 := 0;
     signal right_score_reg : integer range 0 to 9 := 0;
 
-    --------------------------------------------------
-    -- Score Display Timer
-    --------------------------------------------------
     signal score_display_counter :
         integer range 0 to SCORE_DISPLAY_TIME-1 := 0;
 
     --------------------------------------------------
-    -- Next Serve
     -- '0' = Left player serves from LED0
     -- '1' = Right player serves from LED7
     --------------------------------------------------
@@ -83,9 +76,7 @@ architecture Behavioral of game_control is
 
 begin
 
-    --------------------------------------------------
-    -- Process 1: FSM
-    --------------------------------------------------
+	
     FSM : process(clk, rst)
     begin
 
@@ -101,20 +92,12 @@ begin
 
             case state is
 
-                --------------------------------------
-				-- Wait for Game Start
-				--------------------------------------
 				when WAIT_START =>
 
 					if start_hit_pulse = '1' then
 						state <= RIGHT_MOVE;
 					end if;
 					
-				
-				--------------------------------------
-                -- Left player serves
-                -- LED0 -> LED7
-                --------------------------------------
                 when RIGHT_MOVE =>
 
                     -- Left player presses too early
@@ -144,11 +127,6 @@ begin
 
                     end if;
 
-
-                --------------------------------------
-                -- Right player serves
-                -- LED7 -> LED0
-                --------------------------------------
                 when LEFT_MOVE =>
 
                     -- Right player presses too early
@@ -178,10 +156,6 @@ begin
 
                     end if;
 
-
-                --------------------------------------
-                -- Score Display
-                --------------------------------------
                 when SCORE_SHOW =>
 
                     if score_display_counter =
@@ -195,9 +169,6 @@ begin
 
                         else
 
-                            -- Do not serve automatically:
-                            -- wait for the scorer to press
-                            -- START (BTNC) in WAIT_SERVE.
                             state <= WAIT_SERVE;
 
                         end if;
@@ -248,20 +219,10 @@ begin
 
     --------------------------------------------------
     -- Score Enable Decode (combinational)
-    -- Decodes exactly the four scoring branches of
-    -- the FSM above, with the same priority:
     --   RIGHT_MOVE: left foul  -> right scores
     --               right miss -> left scores
     --   LEFT_MOVE:  right foul -> left scores
     --               left miss  -> right scores
-    -- A successful endpoint hit on the same cycle
-    -- as move_tick wins over the miss, and a foul
-    -- wins over both, matching the FSM if/elsif
-    -- order. Being combinational, Score_Counter
-    -- increments on the SAME clock edge that enters
-    -- SCORE_SHOW, so led shows the new score
-    -- immediately instead of the old score (or
-    -- 00000000 at 0:0) for one cycle.
     --------------------------------------------------
     Score_Enable_Decode : process(
         state, left_hit_pulse, right_hit_pulse,
@@ -300,9 +261,6 @@ begin
     end process Score_Enable_Decode;
 
 
-    --------------------------------------------------
-    -- Process 2: Score Counter
-    --------------------------------------------------
     Score_Counter : process(clk, rst)
     begin
 
@@ -346,9 +304,6 @@ begin
     end process;
 
 
-    --------------------------------------------------
-    -- Outputs
-    --------------------------------------------------
     game_state <=
         "000" when state = WAIT_START else
         "001" when state = RIGHT_MOVE else
