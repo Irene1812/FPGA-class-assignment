@@ -1,20 +1,25 @@
-# FPGA Pingpong Game with VGA Scanner Overview
+# FPGA Ping-Pong Game with VGA Scanner
 
-- 
-- Watch the demo video on YouTube: 
+- Watch the demo video on YouTube:
 
-## Game Operation Instructions
+## Project Requirements
+
+- Design a two-player ping-pong game using an FPGA.
+- Implement ball movement using 8-bit one-hot encoding.
+- Use physical buttons to control game start and player hits.
+- Implement button synchronization and debouncing.
+- Control game operation using a Finite State Machine (FSM).
+- Detect successful hits, early hits, and missed balls.
+- Automatically calculate and display player scores.
+- Support serving direction control and game restart.
+- Display ball position and scores through LEDs.
+- Integrate VGA output for real-time graphical visualization.
+- Display player names, scores, game states, ball animation, and movement direction.
 
 
+## System Analysis
 
-</br><img width="1810" height="415" alt="1" src="https://github.com/user-attachments/assets/3682c37c-5299-40f7-8775-57ece05aea8a" />
-<img width="1790" height="754" alt="2" src="https://github.com/user-attachments/assets/7d6b2a14-73b7-46bc-bdfc-096c9ac855cc" />
-<img width="1161" height="602" alt="3" src="https://github.com/user-attachments/assets/e6bcc54f-595a-4d70-8623-1ddfa120af1f" />
-<img width="1170" height="911" alt="4" src="https://github.com/user-attachments/assets/1d2e3c18-ab28-46f3-8650-2f2e079012b1" />
-<img width="1024" height="963" alt="5" src="https://github.com/user-attachments/assets/98dff63f-63a0-4fa2-a0fc-666972b8d950" /></br>
-
-
-## Top-Level Module - top_pingpong_game
+### Top-Level Module - top_pingpong_game
 
 **1. Module 1 - pingpong_game**
    - See [Module 1 - pingpong_game](#module-1---pingpong_game) for more details.
@@ -27,7 +32,7 @@
 **3. Module 2 - VGA_Display**
    - See [Module 3 - vga_pingpong_game](#module-3---vga_pingpong_game) for more details.
 
-## Module 1 - pingpong_game
+### Module 1 - pingpong_game
 
 **1. Process 1 – Clock_Divider**
    - Input: clk, rst
@@ -83,7 +88,7 @@
    - Provides the next serving player and both players' scores.
    - Allows the VGA display module to access game information without modifying the game control signals.
 
-## Module 2 - game_control
+### Module 2 - game_control
 
 **1. Process 1 – FSM**
    - Input: clk, rst, start_hit_pulse, left_hit_pulse, right_hit_pulse, move_tick, ball, left_score_reg, right_score_reg
@@ -120,7 +125,7 @@
    - Output: result
    - Converts the integer score values into 4-bit binary format for external output signals.
 
-## Module 3 - vga_pingpong_game
+### Module 3 - vga_pingpong_game
 
 **1. Process 1 – Sync_Data**
    - Input: pixel_clk, rst, locked, ball, direction_right, game_state, left_score, right_score
@@ -145,3 +150,49 @@
    - Output: red_i, green_i, blue_i
    - Determines the RGB color of each pixel according to the current pixel coordinates and game information.
    - This is a combinational process. It calculates the RGB color values according to the current pixel coordinates without using a clock edge.
+
+## Board Operation
+|Step |Operation                       |Expected Result              |
+| --- | ------------------------------ | --------------------------- |
+|1	   |Set rst = 0	                  |Reset the game and scores    |
+|2	   |Set rst = 1	                  |Release reset                |
+|3	   |Press START	                  |Start the game               |
+|4	   |Observe LEDs	                  |Ball moves from LED0 to LED7 |
+|5    |Press RIGHT_HIT at LED7	      |Ball reverses direction      |
+|6	   |Press LEFT_HIT at LED0	         |Ball reverses direction      |
+|7    |Press the hit button too early  |Opponent gets 1 point        |
+|8	   |Fail to hit the ball	         |Opponent gets 1 point        |
+|9	   |Press START after score display	|Start the next round         |
+|10   |Reach 9 points	               |Game Over                    |
+|11   |Press START after Game Over	   |Reset scores and restart     |
+
+### Hardware Configuration
+|Signal    |Function                      |
+| -------- | ---------------------------- |
+|clk       |100 MHz system clock          |
+|rst       |Active-low reset              |
+|start_btn |Start / Next Serve / Restart  |
+|left_hit  |Left player hit button        |
+|right_hit |Right player hit button       |
+|led[7:0]  |Ball position / Score display |
+
+</br><img width="1810" height="415" alt="1" src="https://github.com/user-attachments/assets/3682c37c-5299-40f7-8775-57ece05aea8a" />
+<img width="1790" height="754" alt="2" src="https://github.com/user-attachments/assets/7d6b2a14-73b7-46bc-bdfc-096c9ac855cc" />
+<img width="1161" height="602" alt="3" src="https://github.com/user-attachments/assets/e6bcc54f-595a-4d70-8623-1ddfa120af1f" />
+<img width="1170" height="911" alt="4" src="https://github.com/user-attachments/assets/1d2e3c18-ab28-46f3-8650-2f2e079012b1" />
+<img width="1024" height="963" alt="5" src="https://github.com/user-attachments/assets/98dff63f-63a0-4fa2-a0fc-666972b8d950" /></br>
+
+## Expected Results
+
+- Correct two-player Ping Pong game operation.
+- Stable button input without false triggering.
+- Smooth ball movement between both players.
+- Accurate hit detection and automatic score calculation.
+- Correct serving direction after each scoring event.
+- LED display shows ball position and player scores.
+- VGA displays real-time game information at 1280 × 720 resolution.
+- Animated ball movement provides smooth visual transitions.
+- Different game states are displayed using different text colors.
+- The game automatically ends when either player reaches 9 points.
+- Players can restart the game after GAME_OVER.
+<img width="1920" height="1630" alt="vga_pingpong_predicted_visual_simulation_en" src="https://github.com/user-attachments/assets/b3c13058-ce24-48a3-afc8-ed4be0932b53" />
