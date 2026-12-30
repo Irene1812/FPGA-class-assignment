@@ -18,7 +18,7 @@
 
 ## System Analysis
 
-**<ins>Module 1 - pingpong_ball</ins>**
+### Module 1 - pingpong_ball
 
 **1. Process 1 — Clock Divider**
    - Input: clk, rst
@@ -48,8 +48,7 @@
    - Selects the LED display according to the current game state.
      Displays the ball position during gameplay and shows both players' scores during score display and game over states.
 
-
-**<ins>Module 2 - game_control</ins>**
+### Module 2 - game_control
 
 **1. Process 1 — FSM**
    - Input: start_hit_pulse, left_hit_pulse, right_hit_pulse, move_tick, ball
@@ -85,6 +84,7 @@
    - Input: state, left_score_reg, right_score_reg, next_serve_reg
    - Output: game_state, left_score, right_score, next_serve
    - Converts the internal FSM state into a 3-bit game state output, converts integer scores into 4-bit binary values, and outputs the next server information.
+
 
 ## Game Operation Instructions
 
