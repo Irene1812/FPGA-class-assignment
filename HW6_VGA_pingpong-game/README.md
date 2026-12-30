@@ -5,12 +5,24 @@
 
 ## Game Operation Instructions
 
+
+
+</br><img width="1810" height="415" alt="1" src="https://github.com/user-attachments/assets/3682c37c-5299-40f7-8775-57ece05aea8a" />
+<img width="1790" height="754" alt="2" src="https://github.com/user-attachments/assets/7d6b2a14-73b7-46bc-bdfc-096c9ac855cc" />
+<img width="1161" height="602" alt="3" src="https://github.com/user-attachments/assets/e6bcc54f-595a-4d70-8623-1ddfa120af1f" />
+<img width="1170" height="911" alt="4" src="https://github.com/user-attachments/assets/1d2e3c18-ab28-46f3-8650-2f2e079012b1" />
+<img width="1024" height="963" alt="5" src="https://github.com/user-attachments/assets/98dff63f-63a0-4fa2-a0fc-666972b8d950" /></br>
+
+
 ## Top-Level Module - top_pingpong_game
 
 **1. Module 1 - pingpong_game**
    - See [Module 1 - pingpong_game](#module-1---pingpong_game) for more details.
 
-2. Process - Direction_Decode
+**2. Process - Direction_Decode**
+   - Input: game_state, next_serve
+   - Output: direction_right
+   - Determines the ball's moving direction based on the current game state and the next serving player.
 
 **3. Module 2 - VGA_Display**
    - See [Module 3 - vga_pingpong_game](#module-3---vga_pingpong_game) for more details.
@@ -110,6 +122,26 @@
 
 ## Module 3 - vga_pingpong_game
 
-1. Process 1 – 
-   - Input: clk, rst
-   - Output:
+**1. Process 1 – Sync_Data**
+   - Input: pixel_clk, rst, locked, ball, direction_right, game_state, left_score, right_score
+   - Output: ball_sync1, ball_sync2, dir_sync1, dir_sync2, state_sync1, state_sync2, left_score_sync1, left_score_sync2, right_score_sync1, right_score_sync2
+   - Synchronizes game information from the game logic clock domain to the VGA pixel clock domain using two-stage registers.
+   - This process uses two-stage registers to synchronize game signals with the VGA pixel clock.
+
+**2. Process 2 – Ball_Animation**
+   - Input: pixel_clk, rst, locked, h_count, v_count, target_ball_x, anim_x
+   - Output: anim_from_x, anim_to_x, anim_step
+   - Controls smooth ball movement between its current position and target position using linear interpolation over multiple animation steps.
+   - The animation starts or advances at the beginning of each VGA frame, when h_count = 0 and v_count = 0.
+
+**3. Process 3 – Timing_Counter**
+   - Input: pixel_clk, rst, locked
+   - Output: h_count, v_count
+   - Generates horizontal and vertical pixel coordinates for VGA display timing.
+   - The horizontal counter increments every pixel clock. When it reaches the end of a line, it resets and increments the vertical counter.
+
+**4. Process 4 – Pixel_Drawing**
+   - Input: h_count, v_count, ball_x, dir_sync2, state_sync2, left_score_sync2, right_score_sync2, locked
+   - Output: red_i, green_i, blue_i
+   - Determines the RGB color of each pixel according to the current pixel coordinates and game information.
+   - This is a combinational process. It calculates the RGB color values according to the current pixel coordinates without using a clock edge.
