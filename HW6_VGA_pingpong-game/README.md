@@ -152,29 +152,15 @@
    - This is a combinational process. It calculates the RGB color values according to the current pixel coordinates without using a clock edge.
 
 ## Board Operation
-|Step |Operation                       |Expected Result              |
-| --- | ------------------------------ | --------------------------- |
-|1	   |Set rst = 0	                  |Reset the game and scores    |
-|2	   |Set rst = 1	                  |Release reset                |
-|3	   |Press START	                  |Start the game               |
-|4	   |Observe LEDs	                  |Ball moves from LED0 to LED7 |
-|5    |Press RIGHT_HIT at LED7	      |Ball reverses direction      |
-|6	   |Press LEFT_HIT at LED0	         |Ball reverses direction      |
-|7    |Press the hit button too early  |Opponent gets 1 point        |
-|8	   |Fail to hit the ball	         |Opponent gets 1 point        |
-|9	   |Press START after score display	|Start the next round         |
-|10   |Reach 9 points	               |Game Over                    |
-|11   |Press START after Game Over	   |Reset scores and restart     |
+|Component |Board Pin           |Operation                                      |
+| -------- | ------------------ | --------------------------------------------- |
+|Reset     |SW7                 |Set LOW to reset the game; release to operate. |
+|Start     |BTNC                |Start the game or serve the next ball.         |
+|Left Hit  |BTND                |Hit the ball when it reaches LED0.             |
+|Right Hit |BTNU                |Hit the ball when it reaches LED7.             |
+|LED[7:0]  |8 LEDs	           |Display ball position or player scores.        |
+|VGA       |External VGA output |Display the graphical Ping-Pong game.          |
 
-### Hardware Configuration
-|Signal    |Function                      |
-| -------- | ---------------------------- |
-|clk       |100 MHz system clock          |
-|rst       |Active-low reset              |
-|start_btn |Start / Next Serve / Restart  |
-|left_hit  |Left player hit button        |
-|right_hit |Right player hit button       |
-|led[7:0]  |Ball position / Score display |
 
 </br><img width="1810" height="415" alt="1" src="https://github.com/user-attachments/assets/3682c37c-5299-40f7-8775-57ece05aea8a" />
 <img width="1790" height="754" alt="2" src="https://github.com/user-attachments/assets/7d6b2a14-73b7-46bc-bdfc-096c9ac855cc" />
