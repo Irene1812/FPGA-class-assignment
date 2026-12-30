@@ -1,4 +1,4 @@
-# FPGA Breathing Light + LED Brightness
+# FPGA Breathing Light + Breathing Speed Control (Slow/Fast)
 
 - Watch the demo video on YouTube: https://youtu.be/fdh5KdrUSqo
 
@@ -13,7 +13,7 @@
 
 ## System Analysis
 
-## Module 1 - breathing_light
+**<ins>Module 1 - breathing_light</ins>**
 
 **1. Process 1 - sync_mode**
    - Input: clk, rst, mode_sel
@@ -50,9 +50,10 @@
 **7. Additional Logic – PWM Reset Control**
    - Input: rst, pwm_t
    - Output: pwm
-   - Force the PWM output LOW during reset to keep the LED turned off.<br/>
+   - Force the PWM output LOW during reset to keep the LED turned off.
 
-## Module 2 - dual_counter
+
+<br/>**<ins>Module 2 - dual_counter</ins>**
 
 **1. Input Conversion - up1_u / up2_u**
    - Input: up1, up2
@@ -85,8 +86,11 @@
    - Count clock cycles during the HIGH phase and reset the counter when the HIGH interval is completed.
 
 ## Board Operation
-- rst (SW7) is an active-low reset: 0 = reset (LED off); 1 = operational.
-- mode_sel (SW6): 0 = slow breathing; 1 = fast breathing.
+- Reset: SW7 = LOW to reset.
+- Start: SW7 = HIGH to run.
+- Slow Mode: SW6 = LOW.
+- Fast Mode: SW6 = HIGH.
+- Breathing Effect: LED brightness smoothly increases and decreases.
 
 </br><img width="1400" height="389" alt="3-1" src="https://github.com/user-attachments/assets/b79806b8-7411-47de-92ee-7e7fabe81a2a" />
 <img width="1400" height="593" alt="3-3" src="https://github.com/user-attachments/assets/75d89014-332e-4529-b4d9-2a089c39f7a2" />
@@ -103,5 +107,5 @@
 - The LED turns off when reset is activated.
 - PWM maintains a constant period while the duty cycle changes.
 - The system operates continuously without manual brightness adjustment.
-<img width="2600" height="1500" alt="Q4_predicted_visual_simulation" src="https://github.com/user-attachments/assets/df35f823-a330-4d5e-a121-0369a539375c" />
+<img width="2600" height="1500" alt="Q4_predicted_visual_simulation_en" src="https://github.com/user-attachments/assets/95ffe942-89ff-4a89-8c2c-b4e58eb6f439" />
 
