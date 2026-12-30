@@ -1,4 +1,4 @@
-# FPGA Basic VGA Scanner Overview
+# FPGA Basic VGA Scanner + Blinking Star
 
 - Watch the demo video on YouTube: https://youtu.be/eRfnjY0Eh38
 
@@ -12,34 +12,6 @@
 - Generate RGB and synchronization signals for VGA output.
 
 ## System Analysis
-
-- VGA Timing Control: Uses horizontal and vertical counters to generate VGA scanning coordinates and synchronization signals.
-- Pixel Clock Generation: Converts the system clock into a pixel enable signal to control the screen scanning speed.
-- Star Shape Detection: Employs the Ray Casting Algorithm to determine whether the current pixel lies inside a five-pointed star.
-- Star Color Exchange: Uses `color_phase` to control the sequence in which the colors of the three stars are swapped.
-- Frame Counting: Updates the color phase after every 60 completed VGA frames.
-- RGB Output Generation: Generates RGB signals and displays the star patterns.
-
-## Expected Results
-
-- Three five-pointed stars are displayed normally.
-- The three stars cycle through color changes in a set order.
-- The colors switch every 60 complete frames.
-- VGA synchronization signals and RGB output function correctly.
-- |Color Phase|Red Star |Green Star |Blue Star |
-  | --------- | ------- | --------- | -------- |
-  |0	        |Red	   |Green	   |Blue      |
-  |1	        |Green	   |Blue	      |Red       |
-  |2	        |Blue	   |Red	      |Green     |
-
-<img width="1917" height="843" alt="image" src="https://github.com/user-attachments/assets/75f62a60-286f-43c6-8dbd-80f4a78a017d" />
-
-</br><img width="1200" height="312" alt="4-1" src="https://github.com/user-attachments/assets/b12e33ce-0798-486e-94e6-0e1e35bc28aa" />
-<img width="1200" height="500" alt="2" src="https://github.com/user-attachments/assets/4a4e02e4-027b-4f48-928d-35f4e58f4ccb" />
-<img width="1200" height="388" alt="3" src="https://github.com/user-attachments/assets/8cce555a-97d5-485f-8712-2c8ed5045242" />
-<img width="1200" height="941" alt="4" src="https://github.com/user-attachments/assets/bf70c106-bf45-4214-816e-fd3ed39ecdb4" /></br>
-
-## Module - vga_star
 
 **1. Process 1 - PIXEL_CLOCK**
    - Input: clk, rst, pixel_acc
@@ -76,4 +48,23 @@
    - Input: px, py, cx, cy, STAR_X, STAR_Y
    - Output: inside (TRUE / FALSE)
    - Calculate the 10 star vertices and use the Ray Casting Algorithm to detect whether the current pixel is inside the star polygon.
+
+## Expected Results
+
+- Three five-pointed stars are displayed normally.
+- The three stars cycle through color changes in a set order.
+- The colors switch every 60 complete frames.
+- VGA synchronization signals and RGB output function correctly.
+- |Color Phase|Red Star |Green Star |Blue Star |
+  | --------- | ------- | --------- | -------- |
+  |0	        |Red	    |Green	    |Blue      |
+  |1	        |Green	  |Blue	      |Red       |
+  |2	        |Blue	    |Red	      |Green     |
+
+<img width="2400" height="785" alt="vga_star_predicted_visual_simulation_en" src="https://github.com/user-attachments/assets/5251f217-16ae-4bf3-a403-0bc0e90c9721" />
+
+</br><img width="1200" height="312" alt="4-1" src="https://github.com/user-attachments/assets/b12e33ce-0798-486e-94e6-0e1e35bc28aa" />
+<img width="1200" height="500" alt="2" src="https://github.com/user-attachments/assets/4a4e02e4-027b-4f48-928d-35f4e58f4ccb" />
+<img width="1200" height="388" alt="3" src="https://github.com/user-attachments/assets/8cce555a-97d5-485f-8712-2c8ed5045242" />
+<img width="1200" height="941" alt="4" src="https://github.com/user-attachments/assets/bf70c106-bf45-4214-816e-fd3ed39ecdb4" /></br>
 
