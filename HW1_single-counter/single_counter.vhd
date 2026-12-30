@@ -1,12 +1,4 @@
 
-------------------------------------------------------------
--- Single counter
--- Reset       : SW7
--- Pause/Start : SW6
--- State A     : 0 -> 9
--- State B     : 128 -> 16
-------------------------------------------------------------
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.STD_LOGIC_UNSIGNED.ALL;
@@ -69,10 +61,6 @@ begin
     led <= led_t;
 
 
-    --------------------------------------------------
-    -- Clock Divider
-    --------------------------------------------------
-
     clock_divider : process(clk, rst)
     begin
         if rst = '1' then
@@ -92,12 +80,6 @@ begin
         end if;
     end process;
 
-
-    --------------------------------------------------
-    -- FSM Process
-    -- State A -> State B
-    -- State B -> State A
-    --------------------------------------------------
 
     FSM : process(clk, rst)
     begin
@@ -133,12 +115,6 @@ begin
         end if;
     end process;
 
-
-    --------------------------------------------------
-    -- Counter Process
-    -- State A : 0 -> 9
-    -- State B : 128 -> 16
-    --------------------------------------------------
 
     counter : process(clk, rst)
     begin
@@ -183,12 +159,6 @@ begin
         end if;
     end process;
 
-
-    --------------------------------------------------
-    -- LED Display Process
-    -- State A : Display count1
-    -- State B : Display count2
-    --------------------------------------------------
 
     LED_Display : process(current_state, count1_t, count2_t)
     begin
