@@ -13,7 +13,7 @@
 
 ## System Analysis
 
-**<ins>Module 1 - breathing_light</ins>**
+### Module 1 - breathing_light
 
 **1. Process 1 - sync_mode**
    - Input: clk, rst, mode_sel
@@ -52,8 +52,7 @@
    - Output: pwm
    - Force the PWM output LOW during reset to keep the LED turned off.
 
-
-<br/>**<ins>Module 2 - dual_counter</ins>**
+### Module 2 - dual_counter
 
 **1. Input Conversion - up1_u / up2_u**
    - Input: up1, up2
@@ -84,6 +83,7 @@
    - Input: clk, rst, state, up1_u, up2_u, count2_t
    - Output: count2_t
    - Count clock cycles during the HIGH phase and reset the counter when the HIGH interval is completed.
+
 
 ## Board Operation
 - Reset: SW7 = LOW to reset.
