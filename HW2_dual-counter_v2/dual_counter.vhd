@@ -1,8 +1,3 @@
------------------------------------------------
--- Dula counter + speed select (³t²v¤Á´«)
--- Reset        : SW7 
--- Speed select : SW6 ('0': slow, '1': fast) 
------------------------------------------------
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
@@ -93,7 +88,7 @@ begin
         end if;
     end process;
 
-    -- Counter 1¡G from 0000 to 1001 when S0
+
     counter1 : process(clk, rst)
     begin
 	
@@ -111,7 +106,7 @@ begin
         end if;
     end process;
 
-    -- Counter 2¡G from 1001 to 0000 when S1
+
     counter2 : process(clk, rst)
     begin
 	
