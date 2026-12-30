@@ -13,34 +13,6 @@
 
 ## System Analysis
 
-- Clock Divider: Generates periodic enable pulses to control brightness update speed.
-- Mode Selection: Synchronizes SW6 and selects the clock division value.
-- FSM Control: Switches between dimming (DK) and brightening (BR) states.
-- Brightness Control: Adjusts UB1 and UB2 in opposite directions.
-- PWM Generator: Uses two counters and an FSM to generate PWM signals.
-- LED Control: Changes LED brightness by adjusting the PWM duty cycle.
-
-## Expected Results
-
-- LED brightness smoothly increases and decreases continuously.
-- Slow Mode produces a slower breathing effect.
-- Fast Mode produces a faster breathing effect.
-- LED turns off when reset is activated.
-- PWM maintains a constant period while the duty cycle changes.
-- The system operates continuously without manual brightness adjustment.
-<img width="2600" height="1500" alt="Q4_predicted_visual_simulation" src="https://github.com/user-attachments/assets/df35f823-a330-4d5e-a121-0369a539375c" />
-
-</br><img width="1400" height="389" alt="3-1" src="https://github.com/user-attachments/assets/b79806b8-7411-47de-92ee-7e7fabe81a2a" />
-<img width="1400" height="593" alt="3-3" src="https://github.com/user-attachments/assets/75d89014-332e-4529-b4d9-2a089c39f7a2" />
-<img width="1401" height="405" alt="4" src="https://github.com/user-attachments/assets/6ae60215-1384-47a0-bba1-f1f537b53aff" />
-<img width="1400" height="895" alt="3-2" src="https://github.com/user-attachments/assets/702f2a66-f3d3-4f88-94bc-d731d100c925" />
-<img width="1399" height="600" alt="5" src="https://github.com/user-attachments/assets/d0c30d2c-9bd4-401e-9627-5982e38efd7b" />
-<img width="1400" height="572" alt="6" src="https://github.com/user-attachments/assets/9e1dcb27-5f6a-4c04-a623-c0beb31bdf71" /></br>
-
-## Board Operation
-- rst (SW7) is an active-low reset: 0 = reset (LED off); 1 = operational.
-- mode_sel (SW6): 0 = slow breathing; 1 = fast breathing.
-
 ## Module 1 - breathing_light
 
 **1. Process 1 - sync_mode**
@@ -111,4 +83,25 @@
    - Input: clk, rst, state, up1_u, up2_u, count2_t
    - Output: count2_t
    - Count clock cycles during the HIGH phase and reset the counter when the HIGH interval is completed.
+
+## Board Operation
+- rst (SW7) is an active-low reset: 0 = reset (LED off); 1 = operational.
+- mode_sel (SW6): 0 = slow breathing; 1 = fast breathing.
+
+</br><img width="1400" height="389" alt="3-1" src="https://github.com/user-attachments/assets/b79806b8-7411-47de-92ee-7e7fabe81a2a" />
+<img width="1400" height="593" alt="3-3" src="https://github.com/user-attachments/assets/75d89014-332e-4529-b4d9-2a089c39f7a2" />
+<img width="1401" height="405" alt="4" src="https://github.com/user-attachments/assets/6ae60215-1384-47a0-bba1-f1f537b53aff" />
+<img width="1400" height="895" alt="3-2" src="https://github.com/user-attachments/assets/702f2a66-f3d3-4f88-94bc-d731d100c925" />
+<img width="1399" height="600" alt="5" src="https://github.com/user-attachments/assets/d0c30d2c-9bd4-401e-9627-5982e38efd7b" />
+<img width="1400" height="572" alt="6" src="https://github.com/user-attachments/assets/9e1dcb27-5f6a-4c04-a623-c0beb31bdf71" /></br>
+
+## Expected Results
+
+- LED brightness smoothly increases and decreases continuously.
+- Slow Mode produces a slower breathing effect.
+- Fast Mode produces a faster breathing effect.
+- The LED turns off when reset is activated.
+- PWM maintains a constant period while the duty cycle changes.
+- The system operates continuously without manual brightness adjustment.
+<img width="2600" height="1500" alt="Q4_predicted_visual_simulation" src="https://github.com/user-attachments/assets/df35f823-a330-4d5e-a121-0369a539375c" />
 
