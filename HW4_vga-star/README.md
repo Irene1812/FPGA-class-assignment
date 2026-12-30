@@ -1,5 +1,7 @@
 # FPGA Basic VGA Scanner Overview
 
+- Watch the demo video on YouTube: https://youtu.be/eRfnjY0Eh38
+
 ## Project Requirements
 
 - Design a VGA display system with **1280 × 720** resolution.
@@ -8,7 +10,6 @@
 - Design a color exchange mechanism for the three stars.
 - Change the star colors every 60 complete VGA frames.
 - Generate RGB and synchronization signals for VGA output.
-- Watch the demo video on YouTube: https://youtu.be/eRfnjY0Eh38
 
 ## System Analysis
 
