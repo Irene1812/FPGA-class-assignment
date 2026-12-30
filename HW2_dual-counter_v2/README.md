@@ -1,4 +1,4 @@
-# FPGA Dual Counter + Counting Speed Control (Sloww/Fast)
+# FPGA Dual Counter + Counting Speed Control (Slow/Fast)
 
 - Watch the demo video on YouTube: https://youtu.be/wYiR5AxU_Kg
 
