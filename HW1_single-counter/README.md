@@ -15,20 +15,30 @@
 
 ## System Analysis
 
-**1. Clock Divider**
-   - Input: clk, rst
-   - Output: tick_025s
-   - Generates a 0.25-second enable pulse by dividing the input clock frequency.
+**1. Process 1 - clock_divider**
+   - Input: clk, rst, DIV_MAX
+   - Output: div_cnt, tick_025s
+   - Divide the input clock and generate a 0.25-second enable pulse for the counter.
 
-**2. FSM Process**
-   - Input: clk, rst, pause, tick_025s, count1_t, count2_t
+**2. Process 2 - FSM**
+   - Input: clk, rst, pause, tick_025s, current_state, count1_t, count2_t
    - Output: current_state
-   - Controls the state transitions between State A and State B according to the counter values.
+   - Control the transition between State A and State B according to the counter values.
 
-**3. Counter Process**
-   - Input: clk, rst, pause, tick_025s, current_state
+**3. Process 3 - counter**
+   - Input: clk, rst, pause, tick_025s, current_state, COUNT1_MIN, COUNT1_MAX, COUNT2_MIN, COUNT2_MAX
    - Output: count1_t, count2_t
-   - Performs a count-up operation (0 to 9) in State A and a count-down operation (128 to 16) in State B.
+   - Perform upward counting from 0 to 9 in State A and downward counting from 128 to 16 in State B.
+
+**4. Process 4 - LED_Display**
+   - Input: current_state, count1_t, count2_t
+   - Output: led_t
+   - Select the appropriate counter value according to the current state and display it on the LEDs.
+
+**5. Output Assignment**
+   - Input: count1_t, count2_t, current_state, led_t
+   - Output: count1, count2, state, led
+   - Connect internal counter values, FSM state, and LED display data to external output ports.
 
 ## Board Operation
 - Reset: SW7 = HIGH to reset.
@@ -56,3 +66,4 @@
 
 ## Vivado Simulation Waveform
 <img width="1548" height="296" alt="simulation_waveform_single_counetr" src="https://github.com/user-attachments/assets/241e7964-d687-48df-9b52-a04f354bf01d" />
+
