@@ -1,12 +1,4 @@
 
-------------------------------------------------------------
--- Top Single Counter
--- Board : EGO-XZ7
--- Reset : SW7
--- Pause : SW6
--- Output: LED[7:0]
-------------------------------------------------------------
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
