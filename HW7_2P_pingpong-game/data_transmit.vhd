@@ -98,6 +98,27 @@ architecture Behavioral of data_transmit is
     signal rx_payload_reg :
         STD_LOGIC_VECTOR(1 downto 0) := "00";
 
+    --------------------------------------------------
+    -- Communication Events
+    -- Combinational decode of the current FSM state.
+    -- The clocked processes below sample these events
+    -- on the same clock edge as the original design.
+    --------------------------------------------------
+
+    signal tx_request_accept : STD_LOGIC := '0';
+    signal tx_begin          : STD_LOGIC := '0';
+
+    signal arbitration_check : STD_LOGIC := '0';
+    signal collision_detected : STD_LOGIC := '0';
+
+    signal tx_bit_done       : STD_LOGIC := '0';
+    signal tx_complete       : STD_LOGIC := '0';
+    signal tx_pending_clear  : STD_LOGIC := '0';
+
+    signal rx_sample         : STD_LOGIC := '0';
+    signal rx_stop_done      : STD_LOGIC := '0';
+    signal rx_frame_valid    : STD_LOGIC := '0';
+
 begin
 
     --------------------------------------------------
@@ -140,6 +161,62 @@ begin
 
 
     --------------------------------------------------
+    -- Communication Event Decode
+    -- These are combinational signals, not registers.
+    -- They describe what the current state will do on
+    -- the next rising clock edge.
+    --------------------------------------------------
+
+    tx_request_accept <= '1' when
+        tx_start = '1' and tx_pending = '0'
+        else '0';
+
+    tx_begin <= '1' when
+        state = IDLE and
+        tx_pending = '1' and
+        data_in = '1'
+        else '0';
+
+    arbitration_check <= '1' when
+        state = TX_BITS and
+        bit_index = 6 and
+        PLAYER_SIDE = '1' and
+        bit_counter = HALF_BIT - 1
+        else '0';
+
+    collision_detected <= '1' when
+        arbitration_check = '1' and data_in = '0'
+        else '0';
+
+    tx_bit_done <= '1' when
+        state = TX_BITS and
+        arbitration_check = '0' and
+        bit_counter = CLKS_PER_BIT - 1
+        else '0';
+
+    tx_complete <= '1' when
+        tx_bit_done = '1' and bit_index = 0
+        else '0';
+
+    tx_pending_clear <=
+        collision_detected or tx_complete;
+
+    rx_sample <= '1' when
+        state = RX_BITS and
+        bit_counter = CLKS_PER_BIT - 1
+        else '0';
+
+    rx_stop_done <= '1' when
+        state = RX_STOP and
+        bit_counter = CLKS_PER_BIT - 1
+        else '0';
+
+    rx_frame_valid <= '1' when
+        rx_stop_done = '1' and data_in = '1'
+        else '0';
+
+
+    --------------------------------------------------
     -- DATA Synchronizer
     --------------------------------------------------
 
@@ -162,49 +239,29 @@ begin
 
 
     --------------------------------------------------
-    -- Communication Controller
+    -- TX Control
+    -- Main TX structure: request/frame, DATA drive
+    -- and tx_done/tx_collision status pulses.
     --------------------------------------------------
 
-    Communication_Control : process(clk, rst)
+    TX_Control : process(clk, rst)
     begin
 
         if rst = '1' then
 
-            state <= IDLE;
-
-            drive_low <= '0';
-
             tx_frame <= "00000001";
-            rx_frame <= (others => '0');
-
             tx_pending <= '0';
-
-            bit_counter <= 0;
-            bit_index <= 0;
-
+            drive_low <= '0';
             tx_done_reg <= '0';
-            rx_valid_reg <= '0';
             tx_collision_reg <= '0';
-
-            rx_sender_reg <= '0';
-            rx_command_reg <= "000";
-            rx_payload_reg <= "00";
-
 
         elsif rising_edge(clk) then
 
-            tx_done_reg <= '0';
-            rx_valid_reg <= '0';
-            tx_collision_reg <= '0';
-
-
             --------------------------------------------------
-            -- Latch TX Request
+            -- Latch TX request and frame
             --------------------------------------------------
 
-            if tx_start = '1' and tx_pending = '0' then
-
-                tx_pending <= '1';
+            if tx_request_accept = '1' then
 
                 tx_frame <=
                     '0' &
@@ -220,10 +277,85 @@ begin
 
             end if;
 
+            -- Completion/collision clears the request.
+            -- This has priority over accepting a new one,
+            -- matching the original single process.
+            if tx_pending_clear = '1' then
+                tx_pending <= '0';
+            elsif tx_request_accept = '1' then
+                tx_pending <= '1';
+            end if;
+
 
             --------------------------------------------------
-            -- Communication FSM
+            -- Open-drain DATA drive
+            -- drive_low = '1' pulls DATA to '0'; otherwise
+            -- DATA is released to the external pull-up.
             --------------------------------------------------
+
+            if state /= TX_BITS or
+               collision_detected = '1' or
+               tx_complete = '1' then
+
+                drive_low <= '0';
+
+            elsif arbitration_check = '1' then
+
+                -- No collision: keep the current sender
+                -- bit on DATA for this clock cycle.
+                drive_low <= drive_low;
+
+            elsif tx_bit_done = '1' then
+
+                -- Move to the next TX bit. tx_complete
+                -- was handled above, so bit_index > 0.
+                if tx_frame(bit_index - 1) = '0' then
+                    drive_low <= '1';
+                else
+                    drive_low <= '0';
+                end if;
+
+            else
+
+                -- Keep the current TX bit on DATA.
+                if tx_frame(bit_index) = '0' then
+                    drive_low <= '1';
+                else
+                    drive_low <= '0';
+                end if;
+
+            end if;
+
+
+            --------------------------------------------------
+            -- TX status pulses
+            --------------------------------------------------
+
+            tx_done_reg <= tx_complete;
+            tx_collision_reg <= collision_detected;
+
+        end if;
+
+    end process;
+
+
+    --------------------------------------------------
+    -- Communication FSM
+    -- Owns only state, bit_counter and bit_index.
+    -- TX_Control and RX_Control react to the
+    -- decoded events above on the same clock edge.
+    --------------------------------------------------
+
+    Communication_FSM : process(clk, rst)
+    begin
+
+        if rst = '1' then
+
+            state <= IDLE;
+            bit_counter <= 0;
+            bit_index <= 0;
+
+        elsif rising_edge(clk) then
 
             case state is
 
@@ -234,13 +366,11 @@ begin
 
                 when IDLE =>
 
-                    drive_low <= '0';
                     bit_counter <= 0;
 
-                    if tx_pending = '1' and data_in = '1' then
+                    if tx_begin = '1' then
 
                         bit_index <= 7;
-                        bit_counter <= 0;
                         state <= TX_BITS;
 
                         report "PLAYER " &
@@ -250,7 +380,6 @@ begin
 
                     elsif data_in = '0' then
 
-                        bit_counter <= 0;
                         state <= RX_START;
 
                         report "PLAYER " &
@@ -267,14 +396,7 @@ begin
 
                 when TX_BITS =>
 
-
-                    --------------------------------------------------
-                    -- Right FPGA Arbitration
-                    --------------------------------------------------
-
-                    if bit_index = 6 and
-                       PLAYER_SIDE = '1' and
-                       bit_counter = HALF_BIT - 1 then
+                    if arbitration_check = '1' then
 
                         report "ARBITRATION CHECK: PLAYER_SIDE=" &
                             STD_LOGIC'image(PLAYER_SIDE) &
@@ -283,31 +405,17 @@ begin
                             ", data_in=" & STD_LOGIC'image(data_in)
                             severity note;
 
+                        if collision_detected = '1' then
 
-                        if data_in = '0' then
-
-                            --------------------------------------------------
-                            -- Left FPGA Has Priority
-                            --------------------------------------------------
-
+                            -- Left FPGA has priority.
+                            -- Continue receiving the left frame
+                            -- from bit 5; RX_Control stores sender bit 6 as '0'.
                             report "COLLISION DETECTED BY RIGHT FPGA"
                                 severity note;
 
-                            drive_low <= '0';
-
-                            tx_pending <= '0';
-
-                            tx_collision_reg <= '1';
-
-                            -- Left sender ID = 0
-
-                            rx_frame(6) <= '0';
-
                             bit_index <= 5;
                             bit_counter <= 0;
-
                             state <= RX_BITS;
-
 
                         else
 
@@ -318,18 +426,11 @@ begin
 
                         end if;
 
-
-                    elsif bit_counter = CLKS_PER_BIT - 1 then
+                    elsif tx_bit_done = '1' then
 
                         bit_counter <= 0;
 
                         if bit_index = 0 then
-
-                            drive_low <= '0';
-
-                            tx_pending <= '0';
-
-                            tx_done_reg <= '1';
 
                             state <= IDLE;
 
@@ -342,26 +443,11 @@ begin
 
                             bit_index <= bit_index - 1;
 
-                            if tx_frame(bit_index - 1) = '0' then
-                                drive_low <= '1';
-                            else
-                                drive_low <= '0';
-                            end if;
-
                         end if;
-
 
                     else
 
                         bit_counter <= bit_counter + 1;
-
-                        -- Keep current bit on DATA.
-
-                        if tx_frame(bit_index) = '0' then
-                            drive_low <= '1';
-                        else
-                            drive_low <= '0';
-                        end if;
 
                     end if;
 
@@ -371,8 +457,6 @@ begin
                 --------------------------------------------------
 
                 when RX_START =>
-
-                    drive_low <= '0';
 
                     if bit_counter = HALF_BIT - 4 then
 
@@ -402,22 +486,14 @@ begin
 
                 when RX_BITS =>
 
-                    drive_low <= '0';
-
-                    if bit_counter = CLKS_PER_BIT - 1 then
+                    if rx_sample = '1' then
 
                         bit_counter <= 0;
 
-                        rx_frame(bit_index) <= data_in;
-
                         if bit_index = 1 then
-
                             state <= RX_STOP;
-
                         else
-
                             bit_index <= bit_index - 1;
-
                         end if;
 
                     else
@@ -433,23 +509,12 @@ begin
 
                 when RX_STOP =>
 
-                    drive_low <= '0';
-
-                    if bit_counter = CLKS_PER_BIT - 1 then
+                    if rx_stop_done = '1' then
 
                         bit_counter <= 0;
+                        state <= IDLE;
 
                         if data_in = '1' then
-
-                            rx_sender_reg <= rx_frame(6);
-
-                            rx_command_reg <=
-                                rx_frame(5 downto 3);
-
-                            rx_payload_reg <=
-                                rx_frame(2 downto 1);
-
-                            rx_valid_reg <= '1';
 
                             report "PLAYER " &
                                 STD_LOGIC'image(PLAYER_SIDE) &
@@ -465,8 +530,6 @@ begin
 
                         end if;
 
-                        state <= IDLE;
-
                     else
 
                         bit_counter <= bit_counter + 1;
@@ -481,10 +544,68 @@ begin
                 when others =>
 
                     state <= IDLE;
-                    drive_low <= '0';
                     bit_counter <= 0;
 
             end case;
+
+        end if;
+
+    end process;
+
+
+    --------------------------------------------------
+    -- RX Control
+    -- Main RX structure: frame sampling and decoded
+    -- rx_valid/sender/command/payload outputs.
+    --------------------------------------------------
+
+    RX_Control : process(clk, rst)
+    begin
+
+        if rst = '1' then
+
+            rx_frame <= (others => '0');
+            rx_valid_reg <= '0';
+            rx_sender_reg <= '0';
+            rx_command_reg <= "000";
+            rx_payload_reg <= "00";
+
+        elsif rising_edge(clk) then
+
+            --------------------------------------------------
+            -- Sample RX frame bits
+            --------------------------------------------------
+
+            if collision_detected = '1' then
+
+                -- The left FPGA won arbitration, so its
+                -- sender bit is known to be '0'.
+                rx_frame(6) <= '0';
+
+            elsif rx_sample = '1' then
+
+                rx_frame(bit_index) <= data_in;
+
+            end if;
+
+
+            --------------------------------------------------
+            -- Decoded RX output
+            --------------------------------------------------
+
+            rx_valid_reg <= rx_frame_valid;
+
+            if rx_frame_valid = '1' then
+
+                rx_sender_reg <= rx_frame(6);
+
+                rx_command_reg <=
+                    rx_frame(5 downto 3);
+
+                rx_payload_reg <=
+                    rx_frame(2 downto 1);
+
+            end if;
 
         end if;
 
