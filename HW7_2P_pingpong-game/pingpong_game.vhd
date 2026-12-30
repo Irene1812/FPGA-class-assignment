@@ -1,10 +1,3 @@
---------------------------------------------------------------------------------
--- pingpong_ball_game
--- Reset SW7
--- Game Start Button BTNC
--- Left Player BTND
--- Right Player BTNU
---------------------------------------------------------------------------------
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
@@ -166,7 +159,7 @@ begin
     -- Two flip-flops for each asynchronous button input.
     --------------------------------------------------
 
-    Button_Synchronizer : process(clk, rst)
+    Button_Sync : process(clk, rst)
     begin
 
         if rst = '1' then
