@@ -101,7 +101,6 @@
    - Output：score_left_en, score_right_en
    - Decodes player hit and missed-ball conditions to generate score enable signals.
      Determines which player's score to increment based on the current game state.
-   - 根據目前的遊戲狀態及玩家擊球、漏接球的情況，判斷應該增加哪一方的分數，並產生對應的分數更新使能訊號。
 
    - | Condition                   | Score           |
      | --------------------------- | --------------- |
