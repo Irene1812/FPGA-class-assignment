@@ -64,6 +64,15 @@
 
 <img width="1400" height="582" alt="1-5" src="https://github.com/user-attachments/assets/2768c551-2fb6-4214-aaef-dede8f6b8323" />
 
+## Project File Structure
+
+| File Name | Type | Description |
+|---|---|---|
+| `top_single_counter.vhd` | VHDL Design | Top-level module; connects the counter module to FPGA board inputs and outputs. |
+| `single_counter.vhd` | VHDL Design | Main counter module; handles reset, pause/start control, State A counting (0–9), and State B counting (128–16). |
+| `tb_single_counter.vhd` | VHDL Testbench | Simulation testbench; verifies reset, counting sequences, state operations, and pause/start functionality. |
+| `SC.xdc` | XDC Constraints | Defines FPGA pin assignments for the clock, switches, and LED outputs on the EGO-XZ7 board. |
+
 ## Board Operation
 
 | Step | Switch / LED | Operation | Description |
