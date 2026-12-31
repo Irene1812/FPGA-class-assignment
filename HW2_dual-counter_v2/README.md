@@ -37,7 +37,7 @@
 
 ### Timing Parameters
 
-The counting interval is determined by the clock divider: `Counting interval = (DIV + 1) / 100 MHz`
+The clock divider determines the counting interval: `Counting interval = (DIV + 1) / 100 MHz`
 
 | Mode | speed_sel | Divider | Calculation | Counting Interval | One State (10 Steps) | Full Cycle (20 Steps) |
 |:---:|:---:|:---:|---|:---:|:---:|:---:|
@@ -48,23 +48,23 @@ The counting interval is determined by the clock divider: `Counting interval = (
 
 <img width="1420" height="314" alt="2-1" src="https://github.com/user-attachments/assets/e8cfe6df-7a88-4595-bccb-b47a89435499" />
 
-*Figure 2-1: Breakdown Structure — module hierarchy of `top_dual_counter` and the processes inside `dual_counter`.*
+*Figure 2-1: Breakdown Structure*
 
 <img width="1044" height="526" alt="4" src="https://github.com/user-attachments/assets/528dbbef-50b7-459b-a1ba-3e15a72ba106" />
 
-*Figure 2-2: Algorithmic Operational View (AOV) — operational flow from the clock divider through the FSM to the two counters.*
+*Figure 2-2: Algorithmic Operational View (AOV)*
 
 <img width="791" height="439" alt="2" src="https://github.com/user-attachments/assets/09380180-10d0-485b-85e0-f8b6ea5bfc00" />
 
-*Figure 2-3: Architectural Diagram — block connections and signal flow inside `dual_counter`.*
+*Figure 2-3: Architectural Diagram*
 
 <img width="837" height="403" alt="3" src="https://github.com/user-attachments/assets/6268c5da-6104-48f6-971d-0a52e57b064d" />
 
-*Figure 4: Finite State Machine (FSM) — state transitions between S0 (Counter 1 active) and S1 (Counter 2 active).*
+*Figure 4: Finite State Machine (FSM)*
 
 <img width="1420" height="566" alt="5" src="https://github.com/user-attachments/assets/052640eb-89c6-454b-8b10-abf3a005f888" />
 
-*Figure 5: Message Sequence Chart (MSC) — signal sequence for reset, State S0 counting, State S1 counting, and speed switching.*
+*Figure 5: Message Sequence Chart (MSC)*
 
 ## 4. Project File Structure
 
@@ -110,3 +110,4 @@ The counting interval is determined by the clock divider: `Counting interval = (
 ## Vivado Simulation Waveform
 
 <img width="1548" height="230" alt="simulation_waveform_dual_counetr" src="https://github.com/user-attachments/assets/ca059639-a001-4a5e-9d37-4e8062919af0" />
+
