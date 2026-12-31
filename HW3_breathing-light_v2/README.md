@@ -100,12 +100,23 @@ The FPGA clock is 100 MHz (10 ns per cycle). Since UB1 + UB2 = 255 at all times,
 
 ## 3. Design Diagrams
 
-<img width="1400" height="389" alt="3-1" src="https://github.com/user-attachments/assets/b79806b8-7411-47de-92ee-7e7fabe81a2a" />
-<img width="1400" height="895" alt="3-2" src="https://github.com/user-attachments/assets/702f2a66-f3d3-4f88-94bc-d731d100c925" />
-<img width="1400" height="593" alt="3-3" src="https://github.com/user-attachments/assets/75d89014-332e-4529-b4d9-2a089c39f7a2" />
-<img width="1401" height="405" alt="4" src="https://github.com/user-attachments/assets/6ae60215-1384-47a0-bba1-f1f537b53aff" />
-<img width="1399" height="600" alt="5" src="https://github.com/user-attachments/assets/d0c30d2c-9bd4-401e-9627-5982e38efd7b" />
-<img width="1400" height="572" alt="6" src="https://github.com/user-attachments/assets/9e1dcb27-5f6a-4c04-a623-c0beb31bdf71" />
+<img width="1245" height="426" alt="1" src="https://github.com/user-attachments/assets/8fffbbd2-18cb-4676-9916-8d6adf308a2d" />
+*Figure 3-1: Breakdown Structure*
+
+<img width="1042" height="915" alt="2" src="https://github.com/user-attachments/assets/d8772a56-9626-4c9e-82b5-6088799484b3" />
+*Figure 3-2: AOV Diagram*
+
+<img width="1578" height="618" alt="3" src="https://github.com/user-attachments/assets/cfbd0fac-068c-48e1-a28b-369d1126fc33" />
+*Figure 3-3: Architectural Diagram*
+
+<img width="1348" height="411" alt="4" src="https://github.com/user-attachments/assets/df44e36d-69e9-4f3e-8742-668e3507e0bb" />
+*Figure 4: State Diagrams*
+
+<img width="1400" height="547" alt="5" src="https://github.com/user-attachments/assets/d02f45a4-144c-44aa-8ac8-c41e405df893" />
+*Figure 5: MSC_DARKEN*
+
+<img width="1400" height="518" alt="6" src="https://github.com/user-attachments/assets/c0609573-2071-4ab4-b66c-76e7d8b9bb14" />
+*Figure 6: MSC_BRIGHTEN*
 
 ## 4. Project File Structure
 
