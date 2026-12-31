@@ -48,7 +48,16 @@
 <img width="1420" height="349" alt="4" src="https://github.com/user-attachments/assets/acf05dde-e145-4aa9-b0a6-e3a157a7bcfe" />
 <img width="1420" height="566" alt="5" src="https://github.com/user-attachments/assets/052640eb-89c6-454b-8b10-abf3a005f888" />
 
-## 4. Board Operation
+## Project File Structure
+
+| File Name | Type | Description |
+|---|---|---|
+| `top_dual_counter.vhd` | VHDL Design | Top-level module; connects both counter modules to the FPGA board inputs and LED outputs. |
+| `dual_counter.vhd` | VHDL Design | Main counter module; implements two counters with different counting speeds using separate clock dividers. |
+| `tb_dual_counter.vhd` | VHDL Testbench | Simulation testbench; verifies reset operation, slow and fast counting modes, and counter behavior. |
+| `DC.xdc` | XDC Constraints | Defines FPGA pin assignments for the clock, switches, and LED outputs on the EGO-XZ7 board. |
+
+## Board Operation
 
 | Step | Switch / LED | Operation | Description |
 |:---:|:---:|---|---|
