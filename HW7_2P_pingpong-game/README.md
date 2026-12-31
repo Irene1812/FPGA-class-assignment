@@ -28,19 +28,19 @@
 
 ## System Analysis
 
-### pingpong_left_top/pingpong_right_top
+### Top-Level Modules 1
 
-**1. Left FPGA**
+**1. Left FPGA - pingpong_left_top**
    - PLAYER_SIDE = '0'
    - Uses the left-side hit button.
    - Controls the left player events.
 
-**2. Right FPGA**
+**2. Right FPGA - pingpong_right_top**
    - PLAYER_SIDE = '1'
    - Uses the right-side hit button.
    - Controls the right player events.
 
-### Top-Level Module - pingpong_top
+### Top-Level Modules 2 - pingpong_top
 
 **1. Module 1 - pingpong_game**
    - See [Module 1 - pingpong_game](#module-1---pingpong_game) for more details.
@@ -131,13 +131,7 @@
 **2. Process 2 – FSM**
    - Inputs: clk, rst, start, left_hit, right_hit, move_tick
    - Outputs: state, ball, left_score_reg, right_score_reg, next_serve_reg, winner_reg
-   - Controls the overall game operation using an eight-state FSM.
-   - Controls ball movement from position 0 to 15 and back.
-   - Detects player hit inputs and missed hits.
-   - Updates player scores.
-   - Controls the next serving player.
-   - Determines the winner and handles game restart.
-   - FSM State Description
+   - FSM State Description: 
      |State	         |Code |Function                     |
      | ------------- | --- | --------------------------- |
      |WAIT_START	   |000  |Wait for game start          |
@@ -171,15 +165,55 @@
      |FSM State Encoding |Defines the 3-bit binary encoding for each game state.    |
      |Parameter Check	 |Checks whether SCORE_LIMIT is within the supported range. |
 
+### Timing Parameters
+
+The system uses a 100 MHz clock (10 ns clock period) on both EGO-XZ7 FPGA boards.
+
+| Parameter | Value | Timing / Function |
+|---|---:|---|
+| System Clock | 100 MHz | 10 ns clock period |
+| `MOVE_DIVIDER` | 50,000,000 | 0.5 seconds per ball movement step |
+| `HIT_TIME` | 50,000,000 | 0.5-second hit detection window |
+| `SCORE_DISPLAY_TIME` | 100,000,000 | 1-second score display duration |
+| `DEBOUNCE_TIME` | 1,000,000 | 10 ms button debounce time |
+| `CLKS_PER_BIT` | 1,000 | 10 μs per communication bit |
+| Communication Bit Rate | 100 kbps | DATA bus transmission speed |
+| `SCORE_LIMIT` | 5 | First player to reach 5 points wins |
+
+## Project File Structure
+
+| Category | File Name | Description |
+|---|---|---|
+| Top-Level Modules | `pingpong_left_top.vhd` | Top module for the Left FPGA (`PLAYER_SIDE = '0'`). |
+| Top-Level Modules | `pingpong_right_top.vhd` | Top module for the Right FPGA (`PLAYER_SIDE = '1'`). |
+| Top-Level Modules | `pingpong_top.vhd` | Common top-level module connecting the game control and communication modules. |
+| Game Control | `pingpong_game.vhd` | Integrates button synchronization, debounce logic, communication requests, and remote event detection. |
+| Game Control | `game_control.vhd` | Implements the game FSM, ball movement, hit detection, scoring, and LED display. |
+| Communication | `data_transmit.vhd` | Handles serial data transmission, reception, DATA bus synchronization, and collision detection. |
+| Simulation | `tb_pingpong_game.vhd` | Testbench for simulating and verifying game operation. |
+| Constraints | `PPLEFT.xdc` | Pin assignments and timing constraints for the Left FPGA. |
+| Constraints | `PPRIGHT.xdc` | Pin assignments and timing constraints for the Right FPGA. |
+| Documentation | `README.md` | Project requirements, system analysis, board operation, and expected results. |
+
 ## Board Operation
 
-1. Reset the Game – Set the reset switch to activate (ON) the reset, then release (OFF) it to enter the waiting state.
-2. Start the Game – Press the Start button (BTNC) to begin the game.
-3. Watch the Ball – Follow the moving LED as it travels between the two FPGA boards.
-4. Hit the Ball – Press your own Hit button when the ball reaches your side. Button BTND for the left-side player and BTNU for the right-side player.
-5. Score Points – If a player misses the ball or hits too early, the opponent earns one point.
-6. Next Round – After scoring, the game displays the updated score and prepares for the next round.
-7. Win the Game – The first player to reach the score limit wins.
+| Step | Operation | Left FPGA | Right FPGA |
+|---|---|---|---|
+| 1 | Reset the Game | Set SW7 to HIGH, then return it to LOW. | Set SW7 to HIGH, then return it to LOW. |
+| 2 | Start the Game | Press BTNC to start the game. | Press BTNC to start the game. |
+| 3 | Watch the Ball | Follow the ball displayed on LED0–LED7. | Follow the ball displayed on LED0–LED7. |
+| 4 | Hit the Ball | Press BTND when the ball reaches the left side. | Press BTNU when the ball reaches the right side. |
+| 5 | Score Points | A missed or early hit gives one point to the opponent. | A missed or early hit gives one point to the opponent. |
+| 6 | Next Round | Check the updated score and wait for the next serve. | Check the updated score and wait for the next serve. |
+| 7 | Win the Game | The first player to reach 5 points wins. | The first player to reach 5 points wins. |
+
+### Hardware Connection
+
+| Signal | Connection |
+|---|---|
+| DATA | Connect W20 (Left FPGA) to W20 (Right FPGA). |
+| GND | Connect the GND pins of both FPGA boards. |
+| Pull-up Resistor | Connect a 4.7 kΩ resistor between DATA and 3.3 V. |
 
 </br><img width="1639" height="522" alt="1" src="https://github.com/user-attachments/assets/7560b40c-7686-4e50-918e-373e3285baab" />
 <img width="1716" height="808" alt="2" src="https://github.com/user-attachments/assets/7c6cc951-8c25-4e6e-a147-aebcf7df7b90" />
