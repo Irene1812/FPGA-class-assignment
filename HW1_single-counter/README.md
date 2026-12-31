@@ -63,12 +63,6 @@ The clock divider generates the counting interval: `Counting interval = (DIV_MAX
 | State B (128 → 16) | 113 values × 0.25 s | 28.25 s |
 | One full cycle | 2.50 s + 28.25 s | 30.75 s |
 
-`tick_025s` is a one-clock-enable pulse, not a divided clock. The FSM and the
-counter update only when `tick_025s = '1'` and `pause = '0'`. At the endpoint
-tick, the state transition and the counter wrap happen at the same time: when
-`count1_t = 9`, the FSM switches from A to B, and the LED jumps to 128; when
-`count2_t = 16`, the FSM switches from B to A, and the LED returns to 0.
-
 ## 4. Design Diagrams
 
 <img width="1400" height="310" alt="1-1" src="https://github.com/user-attachments/assets/6ac0d12f-bc9b-4594-a3f9-e5aaf7de07fd" />
