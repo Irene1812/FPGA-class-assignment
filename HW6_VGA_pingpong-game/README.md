@@ -151,16 +151,39 @@
    - Determines the RGB color of each pixel according to the current pixel coordinates and game information.
    - This is a combinational process. It calculates the RGB color values according to the current pixel coordinates without using a clock edge.
 
-## Board Operation
-|Component |Board Pin           |Operation                                      |
-| -------- | ------------------ | --------------------------------------------- |
-|Reset     |SW7                 |Set LOW to reset the game; release to operate. |
-|Start     |BTNC                |Start the game or serve the next ball.         |
-|Left Hit  |BTND                |Hit the ball when it reaches LED0.             |
-|Right Hit |BTNU                |Hit the ball when it reaches LED7.             |
-|LED[7:0]  |8 LEDs	           |Display ball position or player scores.        |
-|VGA       |External VGA output |Display the graphical Ping-Pong game.          |
+## Project File Structure
 
+| File Name | Type | Description |
+|---|---|---|
+| `top_pingpong_game.vhd` | VHDL Design | Top-level module; integrates the game logic, direction decoding, LED outputs, and VGA display module. |
+| `pingpong_game.vhd` | VHDL Design | Main game module; handles clock division, button synchronization, debouncing, ball movement, LED output, and game signal connections. |
+| `game_control.vhd` | VHDL Design | Game control module; manages the FSM, hit detection, foul detection, scoring, serving direction, and game-over conditions. |
+| `vga_pingpong_game.vhd` | VHDL Design | VGA display module; generates VGA timing signals, synchronizes game data, controls ball animation, and renders game graphics, player names, scores, and game states. |
+| `tb_pingpong_game.vhd` | VHDL Testbench | Simulation testbench; verifies game initialization, ball movement, hit detection, scoring, and game state transitions. |
+| `VGAPPG.xdc` | XDC Constraints | Defines FPGA pin assignments for the clock, reset switch, push buttons, LED outputs, VGA synchronization signals, and RGB outputs. |
+
+## Board Operation
+
+| Step | Component | Board Pin | Operation | Description |
+|:---:|---|:---:|---|---|
+| 1 | Reset | SW7 | Reset | Set SW7 to LOW to reset the game. |
+| 2 | Start | BTNC | Start Game | Press BTNC to start the game or serve the next ball. |
+| 3 | Left Player | BTND | Left Hit | Press BTND when the ball reaches LED0 to return it to the right side. |
+| 4 | Right Player | BTNU | Right Hit | Press BTNU when the ball reaches LED7 to return it to the left side. |
+| 5 | LED | LED[7:0] | Ball Position | Displays the current ball position using an 8-bit one-hot LED pattern. |
+| 6 | LED | LED[7:0] | Score Display | Displays both players' scores during the score display and waiting-for-serve states. |
+| 7 | VGA Monitor | VGA Output | Game Display | Displays the Ping Pong game, including player names, scores, ball position, and game state. |
+| 8 | VGA Monitor | VGA Output | Ball Animation | Shows smooth ball movement across the screen. |
+| 9 | VGA Monitor | VGA Output | Game Over | Displays the game-over screen when either player reaches 9 points. |
+| 10 | BTNC | BTNC | Restart | Press BTNC after GAME_OVER to restart the game. |
+
+### Notes
+- The system uses a 100 MHz FPGA clock.
+- VGA resolution is 1280 × 720.
+- The left player uses BTND, while the right player uses BTNU.
+- The 8 LEDs display ball movement and player scores.
+- The game ends when either player reaches 9 points.
+- The VGA display and LED indicators operate together to show real-time game information.
 
 </br><img width="1810" height="415" alt="1" src="https://github.com/user-attachments/assets/3682c37c-5299-40f7-8775-57ece05aea8a" />
 <img width="1790" height="754" alt="2" src="https://github.com/user-attachments/assets/7d6b2a14-73b7-46bc-bdfc-096c9ac855cc" />
