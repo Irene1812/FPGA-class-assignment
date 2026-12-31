@@ -40,20 +40,32 @@
    - Output: cnt1_o, cnt2_o, state
    - Connect internal counter values and FSM state to external output ports.
 
-## Board Operation
+## Design Diagrams
 
-- Reset: Set SW7 to HIGH to reset.
-- Slow Mode: Set SW6 to LOW (1 Hz).
-- Fast Mode: Set SW6 to HIGH (4 Hz).
-- State S0: Counter 1 counts from 0 to 9.
-- State S1: Counter 2 counts from 9 to 0.
-- Auto Switch: Automatically alternates between S0 and S1.
-
-</br><img width="1420" height="314" alt="2-1" src="https://github.com/user-attachments/assets/e8cfe6df-7a88-4595-bccb-b47a89435499" />
+<img width="1420" height="314" alt="2-1" src="https://github.com/user-attachments/assets/e8cfe6df-7a88-4595-bccb-b47a89435499" />
+<img width="1420" height="448" alt="2-2" src="https://github.com/user-attachments/assets/e3b7facb-2dee-4d89-867f-1d19364108d8" />
 <img width="1420" height="435" alt="2-3" src="https://github.com/user-attachments/assets/76f22157-c263-49e1-b483-ca6a6ab3eaee" />
 <img width="1420" height="349" alt="4" src="https://github.com/user-attachments/assets/acf05dde-e145-4aa9-b0a6-e3a157a7bcfe" />
-<img width="1420" height="448" alt="2-2" src="https://github.com/user-attachments/assets/e3b7facb-2dee-4d89-867f-1d19364108d8" />
-<img width="1420" height="566" alt="5" src="https://github.com/user-attachments/assets/052640eb-89c6-454b-8b10-abf3a005f888" /></br>
+<img width="1420" height="566" alt="5" src="https://github.com/user-attachments/assets/052640eb-89c6-454b-8b10-abf3a005f888" />
+
+## 4. Board Operation
+
+| Step | Switch / LED | Operation | Description |
+|:---:|:---:|---|---|
+| 1 | SW7 | Reset | Set SW7 to HIGH to reset both counters. |
+| 2 | SW7 | Start | Set SW7 to LOW to release reset and start the counters. |
+| 3 | SW6 | Speed Selection | Toggle SW6 to select between slow and fast counting speeds. The selected speed applies to both counters. |
+| 4 | SW6 | Slow Counting | Set SW6 to LOW. Both counters use the slow clock divider (`DIV_SLOW = 99,999,999`) and count once per second. |
+| 5 | SW6 | Fast Counting | Set SW6 to HIGH. Both counters use the fast clock divider (`DIV_FAST = 24,999,999`) and count four times per second. |
+| 6 | LED | Display | LEDs display the current counter values. |
+| 7 | LED | Continuous Operation | The two counters take turns counting: in State S0, Counter 1 counts up from 0 to 9 while Counter 2 holds 9; in State S1, Counter 2 counts down from 9 to 0 while Counter 1 holds 0. The cycle repeats until the system is reset. |
+
+### Counting Speed
+
+| Mode | Clock Divider | Counting Interval |
+|:---:|:---:|:---:|
+| Slow | 99,999,999 | 1 second |
+| Fast | 24,999,999 | 0.25 seconds |
 
 ## Expected Results
 
@@ -63,7 +75,11 @@
 - Slow mode counts once per second.
 - Fast mode counts approximately four times per second.
 - Both counter values and current state are displayed correctly.
+
+## Predicted Visual Simulation
+
 <img width="2520" height="1208" alt="dual_counter_predicted_visual_simulation_en" src="https://github.com/user-attachments/assets/d9e12cdc-f546-4302-90f8-071096aa0ba5" />
 
 ## Vivado Simulation Waveform
+
 <img width="1548" height="230" alt="simulation_waveform_dual_counetr" src="https://github.com/user-attachments/assets/ca059639-a001-4a5e-9d37-4e8062919af0" />
