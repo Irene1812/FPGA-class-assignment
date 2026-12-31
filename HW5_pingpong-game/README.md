@@ -142,6 +142,12 @@ Note: the move divider runs freely, so the first ball step after starting or ser
 | 7 | BTNC | Serve | The game then waits in WAIT_SERVE with the score still displayed; press BTNC to serve the next round. |
 | 8 | LED / BTNC | Game Over | When a player reaches 9 points, the final score is displayed; press BTNC to reset the scores and start a new game. |
 
+### Note:
+- Left board: BTND is used as the hit button.
+- Right board: BTNU is used as the hit button.
+- Both FPGA boards must share a common GND and DATA connection.
+- Each board must be programmed with its corresponding configuration.
+
 ## 6. Expected Results
 
 - The ball moves to one LED every 0.5 s between LED0 and LED7.
