@@ -2,7 +2,7 @@
 
 - Watch the demo video on YouTube:
 
-## Project Requirements
+## 1. Project Requirements
 
 - Design a two-player ping-pong game using an FPGA.
 - Implement ball movement using 8-bit one-hot encoding.
@@ -16,8 +16,7 @@
 - Integrate VGA output for real-time graphical visualization.
 - Display player names, scores, game states, ball animation, and movement direction.
 
-
-## System Analysis
+## 2. System Analysis
 
 ### Top-Level Module - top_pingpong_game
 
@@ -167,7 +166,7 @@ The game logic runs on the 100 MHz board clock. The VGA pixel clock
 | Frame period | 1650 x 750 / 74.25 MHz | 16.67 ms (60 Hz) |
 | hsync / vsync | Positive polarity | hsync high at h_count 1390-1429, vsync high at v_count 725-729 |
 
-## Project File Structure
+## 3. Project File Structure
 
 | File Name | Type | Description |
 |---|---|---|
@@ -178,7 +177,7 @@ The game logic runs on the 100 MHz board clock. The VGA pixel clock
 | `tb_pingpong_game.vhd` | VHDL Testbench | Simulation testbench; verifies game initialization, ball movement, hit detection, scoring, and game state transitions. |
 | `VGAPPG.xdc` | XDC Constraints | Defines FPGA pin assignments for the clock, reset switch, push buttons, LED outputs, VGA synchronization signals, and RGB outputs. |
 
-## Board Operation
+## 4. Board Operation
 
 | Step | Component | Board Pin | Operation | Description |
 |:---:|---|:---:|---|---|
@@ -201,6 +200,8 @@ The game logic runs on the 100 MHz board clock. The VGA pixel clock
 - The game ends when either player reaches 9 points.
 - The VGA display and LED indicators operate together to show real-time game information.
 
+## 5. Design Diagrams
+
 </br><img width="1810" height="415" alt="1" src="https://github.com/user-attachments/assets/3682c37c-5299-40f7-8775-57ece05aea8a" />
 *Figure 1: Breakdown Structure — module hierarchy of top_pingpong_game, pingpong_game, game_control and vga_pingpong_game.*
 
@@ -216,7 +217,7 @@ The game logic runs on the 100 MHz board clock. The VGA pixel clock
 <img width="1024" height="963" alt="5" src="https://github.com/user-attachments/assets/98dff63f-63a0-4fa2-a0fc-666972b8d950" />
 *Figure 5: Predicted MSC Waveform — expected signal timing drawn from the code parameters; this is a prediction, not simulation or board evidence.*
 
-## Expected Results
+## 6. Expected Results
 
 - Correct two-player Ping Pong game operation.
 - Stable button input without false triggering.
