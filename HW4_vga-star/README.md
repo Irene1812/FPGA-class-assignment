@@ -49,6 +49,11 @@
    - Output: inside (TRUE / FALSE)
    - Calculate the 10 star vertices and use the Ray Casting Algorithm to detect whether the current pixel is inside the star polygon.
 
+</br><img width="1243" height="282" alt="4-1" src="https://github.com/user-attachments/assets/20e6bdae-7ff9-482f-ab2e-67b6ddb9afdf" />
+<img width="1200" height="500" alt="2" src="https://github.com/user-attachments/assets/4a4e02e4-027b-4f48-928d-35f4e58f4ccb" />
+<img width="1200" height="388" alt="3" src="https://github.com/user-attachments/assets/8cce555a-97d5-485f-8712-2c8ed5045242" />
+<img width="1200" height="941" alt="4" src="https://github.com/user-attachments/assets/bf70c106-bf45-4214-816e-fd3ed39ecdb4" /></br>
+
 ## Expected Results
 
 - Three five-pointed stars are displayed normally.
@@ -61,10 +66,5 @@
   |1	        |Green	  |Blue	      |Red       |
   |2	        |Blue	    |Red	      |Green     |
 
-<img width="2400" height="785" alt="vga_star_predicted_visual_simulation_en" src="https://github.com/user-attachments/assets/5251f217-16ae-4bf3-a403-0bc0e90c9721" />
-
-</br><img width="1200" height="312" alt="4-1" src="https://github.com/user-attachments/assets/b12e33ce-0798-486e-94e6-0e1e35bc28aa" />
-<img width="1200" height="500" alt="2" src="https://github.com/user-attachments/assets/4a4e02e4-027b-4f48-928d-35f4e58f4ccb" />
-<img width="1200" height="388" alt="3" src="https://github.com/user-attachments/assets/8cce555a-97d5-485f-8712-2c8ed5045242" />
-<img width="1200" height="941" alt="4" src="https://github.com/user-attachments/assets/bf70c106-bf45-4214-816e-fd3ed39ecdb4" /></br>
+</br><img width="2400" height="785" alt="vga_star_predicted_visual_simulation_en" src="https://github.com/user-attachments/assets/5251f217-16ae-4bf3-a403-0bc0e90c9721" />
 
