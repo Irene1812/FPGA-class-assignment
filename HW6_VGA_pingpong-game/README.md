@@ -9,7 +9,7 @@
 - Use physical buttons to control game start and player hits.
 - Implement button synchronization and debouncing.
 - Control game operation using a Finite State Machine (FSM).
-- Detect successful hits, early hits, and missed balls.
+- Detect successful hits, early hits, and missed balls for one of the players.
 - Automatically calculate and display player scores.
 - Support serving direction control and game restart.
 - Display ball position and scores through LEDs.
@@ -29,7 +29,7 @@
    - Output: direction_right
    - Determines the ball's moving direction based on the current game state and the next serving player.
 
-**3. Module 2 - VGA_Display**
+**3. Module 3 - VGA_Display**
    - See [Module 3 - vga_pingpong_game](#module-3---vga_pingpong_game) for more details.
 
 ### Module 1 - pingpong_game
@@ -120,7 +120,7 @@
    - Resets both scores when the game restarts after GAME_OVER.
    - Provides updated score values to the LED and VGA display modules.
 
-**4. Binary Conversion Function - to_binary4**
+**4. Function - to_binary4**
    - Inout: value
    - Output: result
    - Converts the integer score values into 4-bit binary format for external output signals.
@@ -129,13 +129,13 @@
 
 **1. Process 1 – Sync_Data**
    - Input: pixel_clk, rst, locked, ball, direction_right, game_state, left_score, right_score
-   - Output: ball_sync1, ball_sync2, dir_sync1, dir_sync2, state_sync1, state_sync2, left_score_sync1, left_score_sync2, right_score_sync1, right_score_sync2
+   - Output: ball_sync2, dir_sync2, state_sync2, left_score_sync2, right_score_sync2
    - Synchronizes game information from the game logic clock domain to the VGA pixel clock domain using two-stage registers.
    - This process uses two-stage registers to synchronize game signals with the VGA pixel clock.
 
 **2. Process 2 – Ball_Animation**
-   - Input: pixel_clk, rst, locked, h_count, v_count, target_ball_x, anim_x
-   - Output: anim_from_x, anim_to_x, anim_step
+   - Input: pixel_clk, rst, locked, h_count, v_count, target_ball_x
+   - Output: ball_x
    - Controls smooth ball movement between its current position and target position using linear interpolation over multiple animation steps.
    - The animation starts or advances at the beginning of each VGA frame, when h_count = 0 and v_count = 0.
 
@@ -146,10 +146,26 @@
    - The horizontal counter increments every pixel clock. When it reaches the end of a line, it resets and increments the vertical counter.
 
 **4. Process 4 – Pixel_Drawing**
-   - Input: h_count, v_count, ball_x, dir_sync2, state_sync2, left_score_sync2, right_score_sync2, locked
+   - Input: h_count, v_count, ball_x, dir_sync2, state_sync2, left_score_sync2, right_score_sync2, hit_timer, hit_side, locked
    - Output: red_i, green_i, blue_i
    - Determines the RGB color of each pixel according to the current pixel coordinates and game information.
    - This is a combinational process. It calculates the RGB color values according to the current pixel coordinates without using a clock edge.
+
+### Timing Parameters
+
+The game logic runs on the 100 MHz board clock. The VGA pixel clock
+(74.25 MHz) is generated from it by an MMCM.
+
+| Item | Calculation | Result |
+|---|---|---|
+| Ball step period | MOVE_DIVIDER / 100 MHz = 50,000,000 / 100 MHz | 0.5 s per LED position |
+| Button debounce | DEBOUNCE_TIME / 100 MHz = 1,000,000 / 100 MHz | 10 ms |
+| Score display | SCORE_DISPLAY_TIME / 100 MHz = 100,000,000 / 100 MHz | 1 s in SCORE_SHOW |
+| Pixel clock | MMCM: 100 MHz -> 74.25 MHz | 74.25 MHz, `locked` = 1 when stable |
+| Horizontal total | 1280 + 110 + 40 + 220 | 1650 pixels (22.22 us per line) |
+| Vertical total | 720 + 5 + 5 + 20 | 750 lines |
+| Frame period | 1650 x 750 / 74.25 MHz | 16.67 ms (60 Hz) |
+| hsync / vsync | Positive polarity | hsync high at h_count 1390-1429, vsync high at v_count 725-729 |
 
 ## Project File Structure
 
@@ -166,7 +182,7 @@
 
 | Step | Component | Board Pin | Operation | Description |
 |:---:|---|:---:|---|---|
-| 1 | Reset | SW7 | Reset | Set SW7 to LOW to reset the game. |
+| 1 | Reset | SW7 | Reset | Set SW7 to LOW to reset the game, and set SW7 to HIGH to run. |
 | 2 | Start | BTNC | Start Game | Press BTNC to start the game or serve the next ball. |
 | 3 | Left Player | BTND | Left Hit | Press BTND when the ball reaches LED0 to return it to the right side. |
 | 4 | Right Player | BTNU | Right Hit | Press BTNU when the ball reaches LED7 to return it to the left side. |
@@ -186,10 +202,19 @@
 - The VGA display and LED indicators operate together to show real-time game information.
 
 </br><img width="1810" height="415" alt="1" src="https://github.com/user-attachments/assets/3682c37c-5299-40f7-8775-57ece05aea8a" />
+*Figure 1: Breakdown Structure — module hierarchy of top_pingpong_game, pingpong_game, game_control and vga_pingpong_game.*
+
 <img width="1790" height="754" alt="2" src="https://github.com/user-attachments/assets/7d6b2a14-73b7-46bc-bdfc-096c9ac855cc" />
+*Figure 2: AOV Diagram — processes in code order; inputs are listed at the front of each block, and arrows are outputs.*
+
 <img width="1161" height="602" alt="3" src="https://github.com/user-attachments/assets/e6bcc54f-595a-4d70-8623-1ddfa120af1f" />
+*Figure 3: Architectural Diagram — nested module structure with the game-to-VGA signal taps crossing the clock domains.*
+
 <img width="1170" height="911" alt="4" src="https://github.com/user-attachments/assets/1d2e3c18-ab28-46f3-8650-2f2e079012b1" />
-<img width="1024" height="963" alt="5" src="https://github.com/user-attachments/assets/98dff63f-63a0-4fa2-a0fc-666972b8d950" /></br>
+*Figure 4: FSM Diagram — the six game states (WAIT_START, RIGHT_MOVE, LEFT_MOVE, SCORE_SHOW, WAIT_SERVE, GAME_OVER) with their transition conditions.*
+
+<img width="1024" height="963" alt="5" src="https://github.com/user-attachments/assets/98dff63f-63a0-4fa2-a0fc-666972b8d950" />
+*Figure 5: Predicted MSC Waveform — expected signal timing drawn from the code parameters; this is a prediction, not simulation or board evidence.*
 
 ## Expected Results
 
@@ -204,4 +229,6 @@
 - Different game states are displayed using different text colors.
 - The game automatically ends when either player reaches 9 points.
 - Players can restart the game after GAME_OVER.
-<img width="1920" height="1630" alt="vga_pingpong_predicted_visual_simulation_en" src="https://github.com/user-attachments/assets/b3c13058-ce24-48a3-afc8-ed4be0932b53" />
+
+</br><img width="1920" height="1630" alt="vga_pingpong_predicted_visual_simulation_en" src="https://github.com/user-attachments/assets/b3c13058-ce24-48a3-afc8-ed4be0932b53" />
+*Figure 6: Predicted Visual Simulation — expected VGA screen and LED appearance for each game situation, drawn from the code; not board footage.*
