@@ -2,7 +2,7 @@
 
 - Watch the demo video on YouTube: https://youtu.be/BA31DsvM6p4
 
-## Project Requirements
+## 1. Project Requirements
 
 - Implement a two-player Ping Pong Game using two EGO-XZ7 FPGA boards.
 - Connect both FPGA boards through one DATA signal and common GND.
@@ -13,7 +13,7 @@
 - Support communication between Left and Right FPGA boards.
 - Implement game restart after a player wins.
 
-## FPGA Configuration
+## 2. FPGA Configuration
 
 |Configuration |Left FPGA         |Right FPGA          |
 | ------------ | ---------------- | ------------------ |
@@ -26,7 +26,7 @@
 |GND           |Common Ground     |Common Ground       |
 
 
-## System Analysis
+## 3. System Analysis
 
 ### Top-Level Modules 1
 
@@ -180,7 +180,21 @@ The system uses a 100 MHz clock (10 ns clock period) on both EGO-XZ7 FPGA boards
 | Communication Bit Rate | 100 kbps | DATA bus transmission speed |
 | `SCORE_LIMIT` | 5 | First player to reach 5 points wins |
 
-## Project File Structure
+### DATA Communication Protocol
+
+The two boards exchange START and HIT events through one DATA line.
+Each message is an 8-bit frame sent at 10 μs per bit:
+
+| Bit | 7 | 6 | 5–3 | 2–1 | 0 |
+|---|---|---|---|---|---|
+| Field | Start bit (0) | Sender side | Command | Payload (00) | Stop bit (1) |
+
+- Sender: `0` = left FPGA, `1` = right FPGA
+- Command: `001` = START, `010` = HIT
+- DATA is open-drain with one pull-up resistor to 3.3 V, so an FPGA
+  only pulls the line low or releases it.
+  
+## 4. Project File Structure
 
 | Category | File Name | Description |
 |---|---|---|
@@ -195,7 +209,7 @@ The system uses a 100 MHz clock (10 ns clock period) on both EGO-XZ7 FPGA boards
 | Constraints | `PPRIGHT.xdc` | Pin assignments and timing constraints for the Right FPGA. |
 | Documentation | `README.md` | Project requirements, system analysis, board operation, and expected results. |
 
-## Board Operation
+## 5. Board Operation
 
 | Step | Operation | Left FPGA | Right FPGA |
 |---|---|---|---|
@@ -215,13 +229,24 @@ The system uses a 100 MHz clock (10 ns clock period) on both EGO-XZ7 FPGA boards
 | GND | Connect the GND pins of both FPGA boards. |
 | Pull-up Resistor | Connect a 4.7 kΩ resistor between DATA and 3.3 V. |
 
-</br><img width="1639" height="522" alt="1" src="https://github.com/user-attachments/assets/7560b40c-7686-4e50-918e-373e3285baab" />
-<img width="1716" height="808" alt="2" src="https://github.com/user-attachments/assets/7c6cc951-8c25-4e6e-a147-aebcf7df7b90" />
-<img width="1564" height="758" alt="3" src="https://github.com/user-attachments/assets/8cd5307f-facc-4f5b-bef6-dc23694b5509" />
-<img width="1199" height="902" alt="4" src="https://github.com/user-attachments/assets/c009ae4a-957e-4e11-bddf-fc80479f9c4e" />
-<img width="1617" height="919" alt="5" src="https://github.com/user-attachments/assets/703e4fbe-c29a-4ae8-8910-05569ea26c7b" /></br>
+## 6. Design Diagrams
 
-## Expected Results
+<img width="1639" height="522" alt="1" src="https://github.com/user-attachments/assets/7560b40c-7686-4e50-918e-373e3285baab" />
+*Figure 1: Breakdown Structure — module hierarchy from the left/right tops down to the internal processes.*
+
+<img width="1716" height="808" alt="2" src="https://github.com/user-attachments/assets/7c6cc951-8c25-4e6e-a147-aebcf7df7b90" />
+*Figure 2: AOV Diagram — process inputs at the front of each block, arrows show outputs and signal dependency.*
+
+<img width="1564" height="758" alt="3" src="https://github.com/user-attachments/assets/8cd5307f-facc-4f5b-bef6-dc23694b5509" />
+*Figure 3: Architectural Diagram — module nesting, timing generics and board interface.*
+
+<img width="1199" height="902" alt="4" src="https://github.com/user-attachments/assets/c009ae4a-957e-4e11-bddf-fc80479f9c4e" />
+*Figure 4: Game FSM Diagram — the eight states of game_control with transition conditions.*
+
+<img width="1617" height="919" alt="5" src="https://github.com/user-attachments/assets/703e4fbe-c29a-4ae8-8910-05569ea26c7b" />
+*Figure 5: MSC Diagram — predicted message sequence and DATA frame timing (prediction from code parameters, not measured data).*
+
+## 7. Expected Results
 
 - Both FPGA boards operate as two different players.
 - Left and Right players can start and play the game.
@@ -231,5 +256,6 @@ The system uses a 100 MHz clock (10 ns clock period) on both EGO-XZ7 FPGA boards
 - Scores are updated when a player misses the ball.
 - The winner is displayed when either player reaches five points.
 - The game can restart after completion.
+
 <img width="2400" height="2304" alt="two_fpga_pingpong_predicted_visual_simulation_en" src="https://github.com/user-attachments/assets/f9ed92a4-cc2d-482c-8d17-ef7a45e8b6d5" />
 
