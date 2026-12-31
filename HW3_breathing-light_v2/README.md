@@ -20,7 +20,7 @@
    - Output: mode_ff1, mode_sync
    - Synchronizes the external mode selection signal with the FPGA clock domain using a two-stage flip-flop synchronizer.
 
-**2. Process 2 - active_div**
+**2. Process 2 - active_div_select**
    - Input: mode_sync, STEP_DIVIDER, FAST_FACTOR
    - Output: active_div
    - Selects the clock division value according to the selected breathing mode.
@@ -84,6 +84,20 @@
    - Output: count2_t
    - Count clock cycles during the HIGH phase and reset the counter when the HIGH interval is completed.
 
+### Timing Parameters
+
+The FPGA clock is 100 MHz (10 ns per cycle). Since UB1 + UB2 = 255 at all times, the PWM period stays constant while only the duty cycle changes.
+
+| Parameter | Slow Mode (SW6 = LOW) | Fast Mode (SW6 = HIGH) |
+|---|---|---|
+| active_div | 1,000,000 | 200,000 |
+| Brightness update interval | 10 ms | 2 ms |
+| Dimming time (UB1: 255 → 0) | ≈ 2.55 s | ≈ 0.51 s |
+| Brightening time (UB1: 0 → 255) | ≈ 2.55 s | ≈ 0.51 s |
+| Full breathing cycle | ≈ 5.10 s | ≈ 1.02 s |
+| PWM period | 255 cycles = 2.55 µs (≈ 392.16 kHz) | 255 cycles = 2.55 µs (≈ 392.16 kHz) |
+| Duty cycle | UB1 / 255 | UB1 / 255 |
+
 ## 3. Design Diagrams
 
 <img width="1400" height="389" alt="3-1" src="https://github.com/user-attachments/assets/b79806b8-7411-47de-92ee-7e7fabe81a2a" />
@@ -99,7 +113,7 @@
 |---|---|---|
 | `top_breathing_light.vhd` | VHDL Design | Top-level module; connects the breathing light design to the FPGA board inputs and LED outputs. |
 | `breathing_light.vhd` | VHDL Design | Main breathing light module; controls PWM generation and LED brightness fading. |
-| `dual_counter.vhd` | VHDL Design | Counter module; provides timing control for LED brightness adjustment and breathing speed selection. |
+| `dual_counter.vhd` | VHDL Design | PWM generator submodule; uses an FSM with two counters to generate the PWM output from UB1/UB2. |
 | `tb_breathing_light.vhd` | VHDL Testbench | Simulation testbench; verifies reset, speed selection, PWM operation, and LED breathing behavior. |
 | `BL.xdc` | XDC Constraints | Defines FPGA pin assignments for the clock, switches, and LED outputs on the EGO-XZ7 board. |
 
