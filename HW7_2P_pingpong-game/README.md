@@ -171,7 +171,6 @@
      |FSM State Encoding |Defines the 3-bit binary encoding for each game state.    |
      |Parameter Check	 |Checks whether SCORE_LIMIT is within the supported range. |
 
-
 ## Board Operation
 
 1. Reset the Game – Set the reset switch to activate (ON) the reset, then release (OFF) it to enter the waiting state.
@@ -181,6 +180,12 @@
 5. Score Points – If a player misses the ball or hits too early, the opponent earns one point.
 6. Next Round – After scoring, the game displays the updated score and prepares for the next round.
 7. Win the Game – The first player to reach the score limit wins.
+
+</br><img width="1639" height="522" alt="1" src="https://github.com/user-attachments/assets/7560b40c-7686-4e50-918e-373e3285baab" />
+<img width="1716" height="808" alt="2" src="https://github.com/user-attachments/assets/7c6cc951-8c25-4e6e-a147-aebcf7df7b90" />
+<img width="1564" height="758" alt="3" src="https://github.com/user-attachments/assets/8cd5307f-facc-4f5b-bef6-dc23694b5509" />
+<img width="1199" height="902" alt="4" src="https://github.com/user-attachments/assets/c009ae4a-957e-4e11-bddf-fc80479f9c4e" />
+<img width="1617" height="919" alt="5" src="https://github.com/user-attachments/assets/703e4fbe-c29a-4ae8-8910-05569ea26c7b" /></br>
 
 ## Expected Results
 
