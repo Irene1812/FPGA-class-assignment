@@ -2,7 +2,7 @@
 
 - Watch the demo video on YouTube: https://youtu.be/fdh5KdrUSqo
 
-## Project Requirements
+## 1. Project Requirements
 
 - Design an FPGA-based breathing LED system using PWM.
 - Support two breathing modes: Slow Mode and Fast Mode.
@@ -11,7 +11,7 @@
 - Automatically increase and decrease LED brightness.
 - Maintain a constant PWM period of 255 clock cycles.
 
-## System Analysis
+## 2. System Analysis
 
 ### Module 1 - breathing_light
 
@@ -84,22 +84,37 @@
    - Output: count2_t
    - Count clock cycles during the HIGH phase and reset the counter when the HIGH interval is completed.
 
+## 3. Design Diagrams
 
-## Board Operation
-- Reset: SW7 = LOW to reset.
-- Start: SW7 = HIGH to run.
-- Slow Mode: SW6 = LOW.
-- Fast Mode: SW6 = HIGH.
-- Breathing Effect: LED brightness smoothly increases and decreases.
-
-</br><img width="1400" height="389" alt="3-1" src="https://github.com/user-attachments/assets/b79806b8-7411-47de-92ee-7e7fabe81a2a" />
+<img width="1400" height="389" alt="3-1" src="https://github.com/user-attachments/assets/b79806b8-7411-47de-92ee-7e7fabe81a2a" />
+<img width="1400" height="895" alt="3-2" src="https://github.com/user-attachments/assets/702f2a66-f3d3-4f88-94bc-d731d100c925" />
 <img width="1400" height="593" alt="3-3" src="https://github.com/user-attachments/assets/75d89014-332e-4529-b4d9-2a089c39f7a2" />
 <img width="1401" height="405" alt="4" src="https://github.com/user-attachments/assets/6ae60215-1384-47a0-bba1-f1f537b53aff" />
-<img width="1400" height="895" alt="3-2" src="https://github.com/user-attachments/assets/702f2a66-f3d3-4f88-94bc-d731d100c925" />
 <img width="1399" height="600" alt="5" src="https://github.com/user-attachments/assets/d0c30d2c-9bd4-401e-9627-5982e38efd7b" />
-<img width="1400" height="572" alt="6" src="https://github.com/user-attachments/assets/9e1dcb27-5f6a-4c04-a623-c0beb31bdf71" /></br>
+<img width="1400" height="572" alt="6" src="https://github.com/user-attachments/assets/9e1dcb27-5f6a-4c04-a623-c0beb31bdf71" />
 
-## Expected Results
+## 4. Project File Structure
+
+| File Name | Type | Description |
+|---|---|---|
+| `top_breathing_light.vhd` | VHDL Design | Top-level module; connects the breathing light design to the FPGA board inputs and LED outputs. |
+| `breathing_light.vhd` | VHDL Design | Main breathing light module; controls PWM generation and LED brightness fading. |
+| `dual_counter.vhd` | VHDL Design | Counter module; provides timing control for LED brightness adjustment and breathing speed selection. |
+| `tb_breathing_light.vhd` | VHDL Testbench | Simulation testbench; verifies reset, speed selection, PWM operation, and LED breathing behavior. |
+| `BL.xdc` | XDC Constraints | Defines FPGA pin assignments for the clock, switches, and LED outputs on the EGO-XZ7 board. |
+
+## 5. Board Operation
+
+| Step | Switch / LED | Operation | Description |
+|:---:|:---:|---|---|
+| 1 | SW7 = LOW | Reset | Resets the system. |
+| 2 | SW7 = HIGH | Start | Releases reset and starts the system. |
+| 3 | SW6 = LOW | Slow Mode | Selects the slow breathing speed. |
+| 4 | SW6 = HIGH | Fast Mode | Selects the fast breathing speed. |
+| 5 | LED | Breathing Effect | LED brightness smoothly increases and decreases using PWM control. |
+| 6 | LED | Continuous Operation | The breathing effect repeats continuously until the system is reset. |
+
+## 6. Expected Results
 
 - LED brightness smoothly increases and decreases continuously.
 - Slow Mode produces a slower breathing effect.
@@ -107,5 +122,7 @@
 - The LED turns off when reset is activated.
 - PWM maintains a constant period while the duty cycle changes.
 - The system operates continuously without manual brightness adjustment.
-<img width="2600" height="1500" alt="Q4_predicted_visual_simulation_en" src="https://github.com/user-attachments/assets/95ffe942-89ff-4a89-8c2c-b4e58eb6f439" />
 
+## 7. Predicted Visual Simulation
+
+<img width="2600" height="1500" alt="breathing_light_predicted_visual_simulation_en" src="https://github.com/user-attachments/assets/d5310e3b-c0cf-40e0-9872-2365e2a6ba80" />
