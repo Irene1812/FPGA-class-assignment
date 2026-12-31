@@ -143,10 +143,6 @@ begin
     winner <= winner_reg;
 
 
-    --------------------------------------------------
-    -- Clock Divider
-    --------------------------------------------------
-
     Clock_Divider : process(clk, rst)
     begin
 
@@ -159,11 +155,6 @@ begin
 
             move_tick <= '0';
 
-            -- Hold the divider at 0 outside the move states so the
-            -- first step after start/serve/a successful hit always
-            -- takes a full MOVE_DIVIDER period on both boards.
-            -- (The free-running divider otherwise leaves the two
-            -- boards up to one step out of phase.)
             if state /= RIGHT_MOVE and state /= LEFT_MOVE then
 
                 move_counter <= 0;
@@ -183,10 +174,6 @@ begin
 
     end process;
 
-
-    --------------------------------------------------
-    -- Game FSM
-    --------------------------------------------------
 
     FSM : process(clk, rst)
     begin
@@ -210,10 +197,6 @@ begin
         elsif rising_edge(clk) then
 
             case state is
-
-                --------------------------------------------------
-                -- WAIT_START
-                --------------------------------------------------
 
                 when WAIT_START =>
 
@@ -269,11 +252,6 @@ begin
                         end if;
 
                     end if;
-
-
-                --------------------------------------------------
-                -- WAIT_RIGHT_HIT
-                --------------------------------------------------
 
                 when WAIT_RIGHT_HIT =>
 
@@ -354,11 +332,6 @@ begin
 
                     end if;
 
-
-                --------------------------------------------------
-                -- WAIT_LEFT_HIT
-                --------------------------------------------------
-
                 when WAIT_LEFT_HIT =>
 
                     score_show_counter <= 0;
@@ -393,11 +366,6 @@ begin
                         hit_counter <= hit_counter + 1;
 
                     end if;
-
-
-                --------------------------------------------------
-                -- SCORE_SHOW
-                --------------------------------------------------
 
                 when SCORE_SHOW =>
 
@@ -443,7 +411,6 @@ begin
 
                 --------------------------------------------------
                 -- WAIT_SERVE
-                -- Score stays on the LEDs. The scoring player
                 -- presses start (BTNC) to serve.
                 --------------------------------------------------
 
@@ -468,11 +435,6 @@ begin
 
                     end if;
 
-
-                --------------------------------------------------
-                -- GAME_OVER
-                --------------------------------------------------
-
 				when GAME_OVER =>
 
 					if start = '1' then
@@ -492,11 +454,6 @@ begin
 						score_show_counter <= 0;
 
 					end if;
-
-
-                --------------------------------------------------
-                -- Default
-                --------------------------------------------------
 
                 when others =>
 
@@ -576,11 +533,6 @@ begin
 
                 end if;
 
-
-            --------------------------------------------------
-            -- Game Over
-            --------------------------------------------------
-
             when GAME_OVER =>
 
                 if winner_reg = "01" then
@@ -605,8 +557,6 @@ begin
         end case;
 
     end process;
-
-
 
 
     --------------------------------------------------
