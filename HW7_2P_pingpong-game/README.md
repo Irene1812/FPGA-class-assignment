@@ -4,7 +4,7 @@
 
 ## 1. Project Requirements
 
-- Implement a two-player Ping Pong Game using two EGO-XZ7 FPGA boards.
+- Implement a two-player Ping-Pong Game using two EGO-XZ7 FPGA boards.
 - Connect both FPGA boards through one DATA signal and common GND.
 - Assign different player identities to each FPGA.
 - Control ball movement, hit detection, and scoring.
@@ -234,17 +234,20 @@ Each message is an 8-bit frame sent at 10 μs per bit:
 <img width="1639" height="522" alt="1" src="https://github.com/user-attachments/assets/7560b40c-7686-4e50-918e-373e3285baab" />
 *Figure 1: Breakdown Structure — module hierarchy from the left/right tops down to the internal processes.*
 
-<img width="1716" height="808" alt="2" src="https://github.com/user-attachments/assets/7c6cc951-8c25-4e6e-a147-aebcf7df7b90" />
-*Figure 2: AOV Diagram — process inputs at the front of each block, arrows show outputs and signal dependency.*
+<img width="1238" height="905" alt="7aov" src="https://github.com/user-attachments/assets/e6a869bf-7019-43be-8a97-c74f669f184e" />
+*Figure 2: AOV Diagram — process inputs at the front of each block; arrows show outputs and signal dependency.*
 
-<img width="1564" height="758" alt="3" src="https://github.com/user-attachments/assets/8cd5307f-facc-4f5b-bef6-dc23694b5509" />
+<img width="1716" height="808" alt="2" src="https://github.com/user-attachments/assets/7c6cc951-8c25-4e6e-a147-aebcf7df7b90" />
 *Figure 3: Architectural Diagram — module nesting, timing generics and board interface.*
 
-<img width="1199" height="902" alt="4" src="https://github.com/user-attachments/assets/c009ae4a-957e-4e11-bddf-fc80479f9c4e" />
-*Figure 4: Game FSM Diagram — the eight states of game_control with transition conditions.*
+<img width="1545" height="777" alt="7-3" src="https://github.com/user-attachments/assets/41dbdd39-4f3b-4c3a-8cd7-403ec4fab340" />
+*Figure 4: Game FSM Diagram — the five states of game_control with transition conditions.*
+
+<img width="1066" height="718" alt="7-4" src="https://github.com/user-attachments/assets/dab17870-931c-4ad6-85b7-0703ea5fd63d" />
+*Figure 5: Communication FSM Diagram — the eight states of data_transmit with transition conditions.*
 
 <img width="1617" height="919" alt="5" src="https://github.com/user-attachments/assets/703e4fbe-c29a-4ae8-8910-05569ea26c7b" />
-*Figure 5: MSC Diagram — predicted message sequence and DATA frame timing (prediction from code parameters, not measured data).*
+*Figure 6: MSC Diagram — predicted message sequence and DATA frame timing (prediction from code parameters, not measured data).*
 
 ## 7. Expected Results
 
